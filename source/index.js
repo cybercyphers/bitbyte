@@ -37,7 +37,7 @@ const { values, positionals } = parseArgs({
 
 //nothing
 if(args.length === 1 || args.length < 2){
-  var license_path = path.join(__dirname,"../","LICENSE");
+  var license_path = path.join(__dirname,".","LICENSE");
   console.log(license_path);
   var readLicense = fs.existsSync(license_path) ? fs.readFileSync(license_path,{ encoding:"utf8" }) : "";
   console.log(`BITBIN 2026, a standalon computer binary that provides developers, whatsapp bot users and terminal lovers with a simple way to deploy various services, such as whatsapp bots, developers apis, Ai models and many other services;\n ${readLicense}
