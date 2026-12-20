@@ -16,6 +16,10 @@ const { values, positionals } = parseArgs({
     version:{
       short:"v",
       type:"boolean"
+    },
+    help:{
+      short:"h",
+      type:"boolean"
     }
   },
   allowPositionals: true
@@ -32,4 +36,20 @@ else{
    process.exit(0);
  }
   
-};
+}
+
+if(values?.version){
+  console.log("please wait for an update");
+  process.exit(0);
+}
+
+
+
+
+
+
+
+
+
+
+
