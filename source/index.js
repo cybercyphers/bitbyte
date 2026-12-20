@@ -4,11 +4,14 @@ import { parseArgs } from "node:util";
 import process from "node:process";
 import { 
   sleep,
-  configFetchJs
+  configFetchJs,
+  configFetchJson
 } from "./configFunc.js";
 
 const args = process.argv;
 const { values, positionals } = parseArgs({
+  args: process.argv.slice(1),
+  
   options:{
     version:{
       short:"v",
@@ -17,7 +20,7 @@ const { values, positionals } = parseArgs({
   },
   allowPositionals: true
 });
-console.log(args.length, values,positionals);
+console.log(args, values,positionals);
  if(values?.version){
    console.log(configFetchJson("version"));
    process.exit(0);
