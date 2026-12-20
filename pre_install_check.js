@@ -9,3 +9,7 @@ var pre_version = Number(process?.versions?.node?.trim()?.split(".")[0]);
 else{
   throw new Error("Your version of node or system is too low and might break, please upgrade your system to a node >= 20 for safety")
 }
+
+if(process.argv[0] === process.argv[1]){
+    process.argv.shift();
+}else{}
