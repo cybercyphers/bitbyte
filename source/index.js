@@ -37,8 +37,7 @@ const { values, positionals } = parseArgs({
 
 //nothing
 if(args.length === 1 || args.length < 2){
-  var license_path = path.join(__dirname,"..","LICENSE");
-  console.log(fs.existsSync(license_path));
+  //console.log(fs.existsSync(license_path));
   
   var readLicense = `MIT License
 
