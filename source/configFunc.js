@@ -39,4 +39,20 @@ export function configFetchJs(folder = "./configurations", file = "config.js") {
     vm.runInContext(executableCode, sandbox);
     
     return sandbox.exports.default;
+};
+
+
+
+export function configFetchJson(data,dir="../",file="package.json"){
+   var fullPath = path.join(__dirname,dir,file)
+  if(!fs.existsSync(fullPath)){
+     throw new Error(`${fullPath} was accidentally revoked`);
+  }
+  var readPath = fs.readFileSync(fullPath,{ encoding:"utf8" });
+  if(readPath){
+    return (readPath[data] || readPath?.data);
+  };
+
+  return null;
 }
+
