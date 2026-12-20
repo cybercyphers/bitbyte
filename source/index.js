@@ -7,14 +7,17 @@ import {
   configFetchJs
 } from "./configFunc.js";
 
+condt args = process.argv;
 const { values, positionals } = parseArgs({
   options:{
-    print:{
-      short:"p",
-      type:"string"
+    version:{
+      short:"v",
+      type:"boolean"
     }
   },
   allowPositionals: true
 });
 
-console.log(process.argv);
+ if(values?.version && args.length < 3){
+   console.log(configFetchJson("version"));
+ }
