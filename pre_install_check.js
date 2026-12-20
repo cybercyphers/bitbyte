@@ -13,10 +13,3 @@ else{
  
     process.exit(1);
 }
-
-/*if(process.argv[0] === process.argv[1]){
-    process.argv.shift();
-}else{
-  //sleep bruh
-}
-*/
