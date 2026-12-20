@@ -94,7 +94,7 @@ if(values?.help){
 
 
 if(values.install){
-  fs.writeFileSync(path.join(process.cwd(),positionals[0]),"");
+  fs.writeFileSync(path.join(process.cwd(),(positionals[0] || "index" )),"");
 }
 
 
