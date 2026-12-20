@@ -50,7 +50,7 @@ export function configFetchJson(data,dir="../",file="package.json"){
   }
   var readPath = fs.readFileSync(fullPath,{ encoding:"utf8" });
   if(readPath){
-    return (readPath[data] || readPath?.data);
+    return (JSON.parse(readPath)[data] || JSON.parse(readPath)?.[data]);
   };
 
   return null;
