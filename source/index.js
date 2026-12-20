@@ -1,7 +1,7 @@
 //use strict;
 import "../pre_install_check.js";
 import { parseArgs } from "node:util";
-
+import process from "node:process";
 import { 
   sleep,
   configFetchJs
@@ -16,3 +16,5 @@ const { values, positionals } = parseArgs({
   },
   allowPositionals: true
 });
+
+console.log(process.argv);
