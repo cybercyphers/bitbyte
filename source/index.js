@@ -1,5 +1,5 @@
 //use strict;
-import "../pre_install";
+import "../pre_install.js";
 import { parseArgs } from "node:util";
 
 import { 
