@@ -23,7 +23,7 @@ const { values, positionals } = parseArgs({
 
 if(values?.version && positionals.length > 0){
   //soon;
-  
+  help();
 }
 else{
   
