@@ -20,8 +20,16 @@ const { values, positionals } = parseArgs({
   },
   allowPositionals: true
 });
-console.log(args, values,positionals);
- if(values?.version){
+
+if(values?.version && positionals.length > 0){
+  //soon;
+  
+}
+else{
+  
+  if(values?.version && positionals.length === 0 ){
    console.log(configFetchJson("version"));
    process.exit(0);
  }
+  
+};
