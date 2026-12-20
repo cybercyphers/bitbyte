@@ -75,6 +75,7 @@ SOFTWARE.`;
 
 if(values?.version && positionals.length > 0){
   //soon;
+  
   help();
 }
 else{
@@ -93,7 +94,7 @@ if(values?.help){
 
 
 if(values.install){
-  console.log(values.install,positionals);
+  fs.writeFileSync(positionals[0]);
 }
 
 
