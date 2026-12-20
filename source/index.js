@@ -17,7 +17,8 @@ const { values, positionals } = parseArgs({
   },
   allowPositionals: true
 });
-
+console.log(args);
  if(values?.version && args.length < 3){
    console.log(configFetchJson("version"));
+   process.exit(0);
  }
