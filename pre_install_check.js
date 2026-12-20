@@ -12,4 +12,6 @@ else{
 
 if(process.argv[0] === process.argv[1]){
     process.argv.shift();
-}else{}
+}else{
+  //sleep bruh
+}
