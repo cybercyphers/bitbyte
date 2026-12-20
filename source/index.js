@@ -7,7 +7,7 @@ import {
   configFetchJs
 } from "./configFunc.js";
 
-condt args = process.argv;
+const args = process.argv;
 const { values, positionals } = parseArgs({
   options:{
     version:{
