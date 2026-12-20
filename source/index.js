@@ -38,7 +38,7 @@ else{
   
 }
 
-if(values?.version){
+if(values?.help){
   console.log("please wait for an update");
   process.exit(0);
 }
