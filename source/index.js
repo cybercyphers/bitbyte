@@ -2,13 +2,14 @@
 
 import { parseArgs } from "node:util";
 
-const data = parseArgs({
+const { values, positionals } = parseArgs({
   options:{
     print:{
       short:"p",
       type:"string"
     }
-  }
+  },
+  allowPositionals: true
 });
 
-console.log(data);
+console.log(values,positionals);
