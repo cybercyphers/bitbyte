@@ -24,7 +24,7 @@ export async function sleep(milliseconds){
 
 
 
-function configFetchJs(folder = "./configurations", file = "config.js") {
+export function configFetchJs(folder = "./configurations", file = "config.js") {
     const requireInstance = createRequire(import.meta.url);
     
     const relativePath = `${folder}/${file}`;
