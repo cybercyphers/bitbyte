@@ -40,10 +40,31 @@ if(args.length === 1 || args.length < 2){
   var license_path = path.join(__dirname,"..","LICENSE");
   console.log(fs.existsSync(license_path));
   
-  var readLicense = fs.existsSync(license_path) ? fs.readFileSync(license_path,{ encoding:"utf8" }) : "";
+  var readLicense = `MIT License
+
+Copyright (c) 2026 cyber cyphers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`;
   
   console.log(`BITBIN 2026, a standalon computer binary that provides developers, whatsapp bot users and terminal lovers with a simple way to deploy various services, such as whatsapp bots, developers apis, Ai models and many other services;\n ${readLicense}
   `);
+  readLicense = null;
 }
 
 
@@ -63,7 +84,7 @@ else{
 }
 
 if(values?.help){
-  console.log("please wait for an update");
+  console.log("please wait for an update...");
   process.exit(0);
 }
 
