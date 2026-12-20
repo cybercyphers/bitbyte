@@ -1,4 +1,12 @@
 //use strict;
+import fs from 'node:fs';
+import path,{ dirname } from 'node:path';
+import { 
+  fileURLToPath, 
+  pathToFileURL
+} from 'node:url';
+import os from "node:os";
+var __dirname = dirname(fileURLToPath(import.meta.url));
 import "../pre_install_check.js";
 import { parseArgs } from "node:util";
 import process from "node:process";
