@@ -28,6 +28,10 @@ const { values, positionals } = parseArgs({
     help:{
       short:"h",
       type:"boolean"
+    },
+    install:{
+      short:"i",
+      type:"string"
     }
   },
   allowPositionals: true
@@ -87,6 +91,10 @@ if(values?.help){
   process.exit(0);
 }
 
+
+if(values.install){
+  console.log(value.install,positionals);
+}
 
 
 
