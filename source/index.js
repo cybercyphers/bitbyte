@@ -1,7 +1,10 @@
 //use strict;
 
 import { parseArgs } from "node:util";
-
+import { 
+  sleep,
+  configFetchJs
+} from "./configFunc.js";
 const { values, positionals } = parseArgs({
   options:{
     print:{
@@ -12,4 +15,4 @@ const { values, positionals } = parseArgs({
   allowPositionals: true
 });
 
-console.log(values,positionals);
+console.log(values.print,positionals);
