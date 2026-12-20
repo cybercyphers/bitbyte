@@ -56,3 +56,8 @@ export function configFetchJson(data,dir="../",file="package.json"){
   return null;
 }
 
+
+export function help(){
+  console.log(`invalid command call, try cmd: bitbin --help`);
+  process.exit(1);
+}
