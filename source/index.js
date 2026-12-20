@@ -93,7 +93,7 @@ if(values?.help){
 
 
 if(values.install){
-  console.log(value.install,positionals);
+  console.log(values.install,positionals);
 }
 
 
