@@ -32,6 +32,10 @@ const { values, positionals } = parseArgs({
     install:{
       short:"i",
       type:"string"
+    },
+    list:{
+      short:"l",
+      type:"string"
     }
   },
   allowPositionals: true
@@ -83,7 +87,8 @@ else{
   if(values?.version && positionals.length === 0 ){
    console.log(configFetchJson("version"));
    process.exit(0);
- }
+ };
+  
   
 }
 
@@ -91,13 +96,21 @@ if(values?.help){
   console.log("please wait for an update...");
   process.exit(0);
 }
+//install | clone  route
 
-
-if(values.install){
+else if(values.install){
   fs.writeFileSync(path.join(process.cwd(),(positionals[0] || "index" )),"");
 }
 
-
+  //plugin list route;
+  
+else if(values.list){
+  if(values.list && positionals.length > 0){
+    help();
+  }else{
+  console.log(list);
+  };
+}
 
 
 
