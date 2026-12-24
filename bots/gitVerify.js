@@ -34,7 +34,7 @@ try{
       var isPast = parseInt(pre_arg?.lastLive) + 604200  >= Date.now();
          
          if(!arg?.lastLive){
-        pre_arg?.lastLive = Date.now()
+        pre_arg.lastLive = Date.now()
             
    }
       console.log(pre_arg);
