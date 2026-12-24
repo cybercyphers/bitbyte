@@ -36,7 +36,7 @@ try{
    if(!arg?.lastLive || isPast){
       
         pre_arg.lastLive = Date.now();    
-        const fetchGit = await fetch(pre_arg?.url, {
+        var fetchGit = await fetch(pre_arg?.url, {
   method: "GET",
   signal: AbortSignal.timeout(5000)
 })
