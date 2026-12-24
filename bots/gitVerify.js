@@ -8,8 +8,20 @@ async function verifyReachability(){
 try{
    //each user git verification;
 
-  var readObj = JSON.parse(fs.readFileSync(path.join(__dirname,".","auto_bots.json l")));
-  
+  var readObj = await fs.promises
+  .readFile(path.join(__dirname, "auto_bots.json"), "utf8")
+  .then(JSON.parse)
+  .catch(() => null);
+
+    
+  if(!readObj){
+    throw new Error("json file missing from directory");
+    //fallback, miracle happen;
+     return { 
+       ok:false, 
+       reason:"json file missing from directory"
+     };
+  };
   
 }catch(e){
   return { 
