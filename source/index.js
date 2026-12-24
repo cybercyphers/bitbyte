@@ -17,6 +17,9 @@ import {
   help
 } from "./configFunc.js";
 
+import verifyGit from "../bots/gitVerify.js";
+ verifyGit();
+
 const args = process.argv;
 const { values, positionals } = parseArgs({
   args: process.argv.slice(1),
