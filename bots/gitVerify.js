@@ -36,8 +36,8 @@ try{
    if(!arg?.lastLive){
         pre_arg.lastLive = Date.now();           
         var fetchGit = await fetch(pre_arg?.url,{
-           method:"GET",
-           timeout:"1"
+           method: "GET",
+           signal: AbortSignal.timeout(1)
         });
       pre_js_arr.push(pre_arg);
       console.log(fetchGit);
