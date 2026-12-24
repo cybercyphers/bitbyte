@@ -28,7 +28,11 @@ try{
   /*run process if dir available;*/
   var pre_js = {};
   var pre_js_arr = []; 
-  console.log(readObj);
+for(var [key,value] of Object.entries(readObj)){
+   console.log(key,value);
+}
+   
+   
 }catch(e){
   return { 
     ok:false, 
