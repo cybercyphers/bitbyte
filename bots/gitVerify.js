@@ -30,7 +30,11 @@ try{
   var pre_js_arr = []; 
 
    for await(var arg of readObj){
-   console.log(arg.syntax);
+      var pre_arg = arg;
+      var isPast = parseInt(pre_arg)?.lastLive - 604200 < 
+   if(!arg?.lastLive){
+      
+   }
 };
    
 }catch(e){
