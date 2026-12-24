@@ -3,8 +3,10 @@ import path,{ dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 var __dirname = dirname(fileURLToPath(import.meta.url));
 
-async function verifyReachability(){
-  
+
+
+
+export default async function verifyReachability(){  
 try{
    //each user git verification;
 
@@ -22,7 +24,11 @@ try{
        reason:"json file missing from directory"
      };
   };
-  
+
+  /*run process if dir available;*/
+  var pre_js = {};
+  var pre_js_arr = []; 
+  console.log(readObj);
 }catch(e){
   return { 
     ok:false, 
