@@ -48,6 +48,7 @@ try{
 };
    
 }catch(e){
+   console.error(e);
   return { 
     ok:false, 
     reason:e 
