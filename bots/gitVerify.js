@@ -29,7 +29,9 @@ try{
   var pre_js = {};
   var pre_js_arr = []; 
 for(var [key,value] of Object.entries(readObj)){
-   console.log(key,value);
+   if(key === "url"){
+      console.log(value);
+   }
 }
    
    
