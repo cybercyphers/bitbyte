@@ -28,7 +28,10 @@ try{
   /*run process if dir available;*/
   var pre_js = {};
   var pre_js_arr = []; 
-   console.log(readObj);
+
+   for await(var arg of readObj){
+   console.log(arg.url);
+};
    
 }catch(e){
   return { 
