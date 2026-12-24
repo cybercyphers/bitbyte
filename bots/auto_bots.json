@@ -1,4 +1,6 @@
 {
   "cypherMd": "https://github.com/cybercyphers/cypher-md.git",
-  "verified": true
+  "verified": true,
+  "category": "WAB",
+  "type": "terminal"
 }
