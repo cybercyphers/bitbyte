@@ -36,15 +36,13 @@ try{
    if(!arg?.lastLive){
       
         pre_arg.lastLive = Date.now();    
-        var fetchGit = await fetch(pre_arg?.url,{
-           method: "GET",
-           signal: AbortSignal.timeout(5000)
-        }).then((res)=>{
-           if(res?.ok && res.status === 200){
-           pre_arg.isLive = true 
-        }}).catch((e)=>{ 
-           return (e?.name?.trim()?.toLowerCase()?.startsWith("timeout") ? pre_arg.isLive = false : "");
-        });
+        const fetchGit = await fetch(pre_arg?.url, {
+  method: "GET",
+  signal: AbortSignal.timeout(5000)
+})
+  .then((res) => (pre_arg.isLive = res.status === 200 && res?.ok))
+  .catch(() => (pre_arg.isLive = false));
+
       
       pre_js_arr.push(pre_arg);
       console.log(fetchGit);
