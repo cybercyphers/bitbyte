@@ -36,7 +36,7 @@ const { values, positionals } = parseArgs({
     },
     list:{
       short:"l",
-      type:"string"
+      type:"boolean"
     }
   },
   allowPositionals: true
