@@ -33,7 +33,7 @@ try{
       var pre_arg = arg;
       var isPast = parseInt(pre_arg)?.lastLive + 604200  >= Date.now();
          
-         if(!arg?.lastLive || isPast){
+         if(!arg?.lastLive && isPast){
         console.log(arg)
    }
 };
