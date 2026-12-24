@@ -13,7 +13,8 @@ import process from "node:process";
 import { 
   sleep,
   configFetchJs,
-  configFetchJson
+  configFetchJson,
+  help
 } from "./configFunc.js";
 
 const args = process.argv;
