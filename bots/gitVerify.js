@@ -31,9 +31,10 @@ try{
 
    for await(var arg of readObj){
       var pre_arg = arg;
-      var isPast = parseInt(pre_arg)?.lastLive - 604200 < 
-   if(!arg?.lastLive){
-      
+      var isPast = parseInt(pre_arg)?.lastLive + 604200  >= Date.now();
+         
+         if(!arg?.lastLive || isPast){
+        console.log(arg)
    }
 };
    
@@ -43,5 +44,7 @@ try{
     reason:e 
   }; 
 }
+
+   
 
 }
