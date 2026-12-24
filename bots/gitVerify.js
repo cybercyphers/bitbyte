@@ -30,7 +30,7 @@ try{
   var pre_js_arr = []; 
 
    for await(var arg of readObj){
-   console.log(arg.url);
+   console.log(arg.syntax);
 };
    
 }catch(e){
