@@ -26,18 +26,19 @@ try{
   };
 
   /*run process if dir available;*/
-  var pre_arg = {};
+  var pre_arg = null;
   var pre_js_arr = []; 
 
    for await(var arg of readObj){
-    pre_arg = arg;
+    var pre_arg = arg;
       var isPast = parseInt(pre_arg?.lastLive) + 604200  >= Date.now();
          
          if(!arg?.lastLive){
         pre_arg.lastLive = Date.now()
             
    }
-      console.log(pre_arg);
+      pre_js_arr.push(pre_arg);
+      console.log(pre_js_arr);
 };
    
 }catch(e){
