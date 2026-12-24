@@ -28,12 +28,7 @@ try{
   /*run process if dir available;*/
   var pre_js = {};
   var pre_js_arr = []; 
-for(var [key,value] of Object.entries(readObj)){
-   if(key === "url"){
-      console.log(value);
-   }
-}
-   
+   console.log(readObj);
    
 }catch(e){
   return { 
