@@ -31,11 +31,13 @@ try{
 
    for await(var arg of readObj){
       var pre_arg = arg;
-      var isPast = parseInt(pre_arg)?.lastLive + 604200  >= Date.now();
+      var isPast = parseInt(pre_arg?.lastLive) + 604200  >= Date.now();
          
          if(!arg?.lastLive){
-        console.log(arg)
+        pre_arg?.lastLive = Date.now
+            
    }
+      console.log(pre_arg);
 };
    
 }catch(e){
