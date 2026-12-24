@@ -109,7 +109,7 @@ else if(values.list){
   if(values.list && positionals.length > 0){
     help();
   }else{
-  console.log(path.join(__dirname,"../bots"));
+  console.log(fs.readdirSync(path.join(__dirname,"../bots")));
   };
 }
 
