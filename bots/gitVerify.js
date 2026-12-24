@@ -33,7 +33,7 @@ try{
     var pre_arg = arg;
       var isPast = parseInt(pre_arg?.lastLive) + 604200  >= Date.now();
          
-   if(!arg?.lastLive){
+   if(!arg?.lastLive || isPast){
       
         pre_arg.lastLive = Date.now();    
         const fetchGit = await fetch(pre_arg?.url, {
@@ -42,15 +42,18 @@ try{
 })
   .then((res) => (pre_arg.isLive = res.status === 200 && res?.ok))
   .catch(() => (pre_arg.isLive = false));
-      
+      fetchGit = null;
+      //push into array anyways live -> { false | true }
+        
       pre_js_arr.push(pre_arg);
-      console.log(pre_js_arr);
+      
+      //console.log(pre_js_arr);
       
    };
       
-      //console.log(pre_js_arr);
+      
 };
-   
+   console.log(pre_js_arr);
 }catch(e){
    
    console.error(e);
