@@ -1,7 +1,7 @@
 [
   {
   "name":"cypherMd",
-  "url": "https://github.com/cybercyphers/cypher-md.git",
+  "url": "https://github.com/cybercyphers/cypher_md.git",
   "verified": true,
   "category": "WAB",
   "syntax": "terminal",
