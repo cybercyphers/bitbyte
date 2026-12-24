@@ -33,12 +33,18 @@ try{
     var pre_arg = arg;
       var isPast = parseInt(pre_arg?.lastLive) + 604200  >= Date.now();
          
-         if(!arg?.lastLive){
-        pre_arg.lastLive = Date.now()
-            
-   }
+   if(!arg?.lastLive){
+        pre_arg.lastLive = Date.now();           
+        var fetchGit = await fetch(pre_arg?.url,{
+           method:"GET",
+           timeout:"3000"
+        });
       pre_js_arr.push(pre_arg);
-      console.log(pre_js_arr);
+      console.log(fetchGit);
+   }
+      
+      
+      //console.log(pre_js_arr);
 };
    
 }catch(e){
