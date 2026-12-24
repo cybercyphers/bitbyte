@@ -109,7 +109,8 @@ else if(values.list){
   if(values.list && positionals.length > 0){
     help();
   }else{
-  console.log(fs.readdirSync(path.join(__dirname,"../bots")));
+  var readContent = fs.readdirSync(path.join(__dirname,"../bots","auto_bots.json"));
+    console.log(JSON.parse(readContent));
   };
 }
 
