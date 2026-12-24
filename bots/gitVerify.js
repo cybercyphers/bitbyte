@@ -34,11 +34,18 @@ try{
       var isPast = parseInt(pre_arg?.lastLive) + 604200  >= Date.now();
          
    if(!arg?.lastLive){
-        pre_arg.lastLive = Date.now();           
+      
+        pre_arg.lastLive = Date.now();    
         var fetchGit = await fetch(pre_arg?.url,{
            method: "GET",
-           signal: AbortSignal.timeout(1)
+           signal: AbortSignal.timeout(5000)
+        }).then((res)=>{
+           if(res?.ok && res.status === 200){
+           pre_arg.isLive = true 
+        }}).catch((e)=>{ 
+           return (e?.name?.trim()?.toLowerCase()?.startsWith("timeout") ? pre_arg.isLive = false : "");
         });
+      
       pre_js_arr.push(pre_arg);
       console.log(fetchGit);
    }
@@ -48,7 +55,9 @@ try{
 };
    
 }catch(e){
+   
    console.error(e);
+   
   return { 
     ok:false, 
     reason:e 
