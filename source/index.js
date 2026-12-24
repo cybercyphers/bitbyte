@@ -109,7 +109,7 @@ else if(values.list){
   if(values.list && positionals.length > 0){
     help();
   }else{
-  console.log(fs.existsSync(path.join(__dirname,"../bots","auto_bots.json")));
+  console.log(path.join(__dirname,"../bots"));
   };
 }
 
