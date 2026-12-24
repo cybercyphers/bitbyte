@@ -42,12 +42,11 @@ try{
 })
   .then((res) => (pre_arg.isLive = res.status === 200 && res?.ok))
   .catch(() => (pre_arg.isLive = false));
-
       
       pre_js_arr.push(pre_arg);
-      console.log(fetchGit);
-   }
+      console.log(pre_js_arr);
       
+   };
       
       //console.log(pre_js_arr);
 };
