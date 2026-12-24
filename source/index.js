@@ -108,7 +108,7 @@ else if(values.list){
   if(values.list && positionals.length > 0){
     help();
   }else{
-  console.log(list);
+  console.log(values.list);
   };
 }
 
