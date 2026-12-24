@@ -1,4 +1,4 @@
-'[
+[
   {
   "name":"cypherMd",
   "url": "https://github.com/cybercyphers/cypher-md.git",
@@ -6,4 +6,4 @@
   "category": "WAB",
   "syntax": "terminal"
 }
-]'
+]
