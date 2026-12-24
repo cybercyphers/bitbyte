@@ -26,15 +26,15 @@ try{
   };
 
   /*run process if dir available;*/
-  var pre_js = {};
+  var pre_arg = {};
   var pre_js_arr = []; 
 
    for await(var arg of readObj){
-      var pre_arg = arg;
+    pre_arg = arg;
       var isPast = parseInt(pre_arg?.lastLive) + 604200  >= Date.now();
          
          if(!arg?.lastLive){
-        pre_arg?.lastLive = Date.now
+        pre_arg?.lastLive = Date.now()
             
    }
       console.log(pre_arg);
