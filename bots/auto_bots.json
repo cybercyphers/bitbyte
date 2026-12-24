@@ -1,5 +1,6 @@
 {
-  "cypherMd": "https://github.com/cybercyphers/cypher-md.git",
+  "name":"cypherMd",
+  "url": "https://github.com/cybercyphers/cypher-md.git",
   "verified": true,
   "category": "WAB",
   "syntax": "terminal"
