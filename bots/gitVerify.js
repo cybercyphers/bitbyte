@@ -29,12 +29,14 @@ try{
   /*run process if dir available;*/
   var pre_arg = null;
   var pre_js_arr = []; 
-
+  var shouldCommit = false;
+   
    for await(var arg of readObj){
     var pre_arg = arg;
       var isPast = (parseInt(pre_arg?.lastLive) + 604200) >= Number(Date.now());
          
    if(!arg?.lastLive || isPast){
+         shouldCommit = true;
       
         pre_arg.lastLive = Date.now();    
         var fetchGit = await fetch(pre_arg?.url, {
@@ -54,7 +56,24 @@ try{
       
       
 };
-   console.log(JSON.stringify(pre_js_arr,null,2));
+   
+if(shouldCommit){ fs.writeFileSync(bot_file_path,JSON.stringify(pre_js_arr,null,2));
+                  
+                  return {
+                     ok:true, 
+                     commited: true, 
+                     timestamp: Date.now(),
+                     
+                  }
+   }
+   else{
+      return {
+                     ok:true, 
+                     commited: false, 
+                     timestamp: Date.now(),
+                     
+                  }
+   }
 }catch(e){
    
    console.error(e);
