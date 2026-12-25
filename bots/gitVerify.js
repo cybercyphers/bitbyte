@@ -34,7 +34,7 @@ try{
 
    
    if(!fs.existsSync(bot_home_path)){
-     fs.writeFileSync(bot_home_path,readObj);
+     fs.writeFileSync(bot_home_path,"");
   }
 
   /*run process if dir available;*/ 
