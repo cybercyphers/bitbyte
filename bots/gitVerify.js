@@ -47,7 +47,7 @@ try{
          
    if(((typeof arg?.lastLive) !== "number" || typeof arg?.lastLive !== "string") || isPast){
          shouldCommit = true;
-      
+        
         pre_arg.lastLive = Date.now();    
         var fetchGit = await fetch(pre_arg?.url, {
   method: "GET",
@@ -68,7 +68,7 @@ try{
 };
    
 if(shouldCommit){ fs.writeFileSync(bot_home_path,JSON.stringify(pre_js_arr,null,2));
-                  
+           console.log("hiii");       
                   return {
                      ok:true, 
                      commited: true, 
