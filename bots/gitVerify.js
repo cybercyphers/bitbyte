@@ -47,14 +47,14 @@ try{
 /*
       push into array anyways live -> { false | true }
 */
-      pre_js_arr.push(JSON.stringify(pre_arg,null,2));  
+      pre_js_arr.push(pre_arg);  
       //console.log(pre_js_arr);
       
    };
       
       
 };
-   console.log(pre_js_arr);
+   console.log(JSON.stringify(pre_js_arr));
 }catch(e){
    
    console.error(e);
