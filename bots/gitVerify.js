@@ -1,7 +1,7 @@
 import {
   fs,
   os,
-} from '../modules/module.js";
+} from "../modules/module.js";
   
 import path,{ dirname } from "node:path";
 import { fileURLToPath } from "node:url";
