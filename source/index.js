@@ -16,9 +16,17 @@ import {
   fileURLToPath
 } from 'node:url';
 var __dirname = dirname(fileURLToPath(import.meta.url));
- var verified_response = await verifyGit();
+
+var verified_response = await verifyGit();
 console.log(verified_response);
+
+if(verified_response.ok){
+  throw new Error(verified_response.reason || "unknown error, reinstall required or wait for a stable version" )
+};
+
 const args = process.argv;
+//argvs;
+
 const { values, positionals } = parseArgs({
   args: process.argv.slice(1),
   
