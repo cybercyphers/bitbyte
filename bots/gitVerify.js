@@ -2,13 +2,18 @@ import fs from "node:fs";
 import path,{ dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 var __dirname = dirname(fileURLToPath(import.meta.url));
-
+import os from "node:os";
 
 
 
 export default async function verifyReachability(){  
 try{
-   //each user git verification;
+   var pre_arg = null;
+  var pre_js_arr = []; 
+  var shouldCommit = false;
+/*
+   each user git verification;
+*/
    var bot_file_path = path.join(__dirname, "auto_bots.json");
    var bot_home_path = path.join(os.homedir(), ".bitbin");
    
@@ -32,11 +37,7 @@ try{
      fs.writeFileSync(bot_home_path,readObj);
   }
 
-  /*run process if dir available;*/
-  var pre_arg = null;
-  var pre_js_arr = []; 
-  var shouldCommit = false;
-   
+  /*run process if dir available;*/ 
    for await(var arg of readObj){
     var pre_arg = arg;
       var isPast = (parseInt(pre_arg?.lastLive) + 604200) >= Number(Date.now());
