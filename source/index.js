@@ -1,5 +1,6 @@
 //use strict;
 import fs from 'node:fs';
+import os from "node:os";
 import path,{ dirname } from 'node:path';
 import { 
   fileURLToPath, 
@@ -112,6 +113,7 @@ else if(values.list){
   if(values.list && positionals.length > 0){
     help();
   }else{
+    
   var readContent = fs.readFileSync(path.join(__dirname,"../bots","auto_bots.json"));
     
     console.log(JSON.parse(readContent));
