@@ -42,7 +42,7 @@ try{
     var pre_arg = arg;
       var isPast = (parseInt(pre_arg?.lastLive) + 604200) >= Number(Date.now());
       
-      console.log(typeof arg?.lastLive);
+      console.log((((typeof arg?.lastLive) !== "number" || typeof arg?.lastLive !== "string") || isPast));
          
    if(((typeof arg?.lastLive) !== "number" || typeof arg?.lastLive !== "string") || isPast){
          shouldCommit = true;
