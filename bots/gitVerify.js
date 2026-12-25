@@ -54,7 +54,7 @@ try{
       
       
 };
-   console.log(JSON.stringify(pre_js_arr));
+   console.log(JSON.stringify(pre_js_arr,null,2));
 }catch(e){
    
    console.error(e);
