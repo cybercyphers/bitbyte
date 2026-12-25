@@ -74,7 +74,7 @@ if(shouldCommit){ fs.writeFileSync(bot_home_path,JSON.stringify(pre_js_arr,null,
                      ok:true, 
                      commited: true, 
                      timestamp: Date.now(),
-                     
+                     filePath: String(bot_home_path)
                   }
    }
    else{
@@ -82,7 +82,7 @@ if(shouldCommit){ fs.writeFileSync(bot_home_path,JSON.stringify(pre_js_arr,null,
                      ok:true, 
                      commited: false, 
                      timestamp: Date.now(),
-                     
+                     filePath: String(bot_home_path)
                   }
    }
 }catch(e){
