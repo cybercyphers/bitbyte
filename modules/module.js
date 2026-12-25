@@ -9,7 +9,6 @@ import verifyGit from '../bots/gitVerify.js';
 export {
   fs,
   os,
-  dirname,
   parseArgs,
   process,
   sleep,
