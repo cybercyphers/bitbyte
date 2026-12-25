@@ -19,7 +19,7 @@ var __dirname = dirname(fileURLToPath(import.meta.url));
 
 var verified_response = await verifyGit();
 
-if(verified_response.ok){
+if(!verified_response.ok){
   console.error(verified_response.reason || "unknown error, reinstall required or wait for a stable version" )
    process.exit(1);
 };
