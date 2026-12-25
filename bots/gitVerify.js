@@ -9,9 +9,10 @@ var __dirname = dirname(fileURLToPath(import.meta.url));
 export default async function verifyReachability(){  
 try{
    //each user git verification;
-
+   var bot_file_path = path.join(__dirname, "auto_bots.json");
+   
   var readObj = await fs.promises
-  .readFile(path.join(__dirname, "auto_bots.json"), "utf8")
+  .readFile(bot_file_path, "utf8")
   .then(JSON.parse)
   .catch(() => null);
 
@@ -43,10 +44,10 @@ try{
   .then((res) => (pre_arg.isLive = res.status === 200 && res?.ok))
   .catch(() => (pre_arg.isLive = false));
       fetchGit = null;
-      //push into array anyways live -> { false | true }
-        
-      pre_js_arr.push(pre_arg);
-      
+/*
+      push into array anyways live -> { false | true }
+*/
+      pre_js_arr.push(JSON.stringify(pre_arg,null,2));  
       //console.log(pre_js_arr);
       
    };
