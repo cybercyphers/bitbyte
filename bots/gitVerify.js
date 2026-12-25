@@ -10,21 +10,27 @@ export default async function verifyReachability(){
 try{
    //each user git verification;
    var bot_file_path = path.join(__dirname, "auto_bots.json");
+   var bot_home_path = path.join(os.homedir(), ".bitbin");
    
-  var readObj = await fs.promises
-  .readFile(bot_file_path, "utf8")
+   var readObj = (await fs.promises
+  .readFile(bot_home_path, "utf8")
   .then(JSON.parse)
-  .catch(() => null);
+  .catch(async() => fs.promises.readFile(bot_file_path,"utf8").then(JSON.parse).catch(()=> null)));
 
     
   if(!readObj){
-    throw new Error("json file missing from directory");
+    throw new Error("an important json file missing from directory, reinstall program");
     //fallback, miracle happen;
      return { 
        ok:false, 
        reason:"json file missing from directory"
      };
   };
+
+   
+   if(!fs.existsSync(bot_home_path)){
+     fs.writeFileSync(bot_home_path,readObj);
+  }
 
   /*run process if dir available;*/
   var pre_arg = null;
@@ -57,7 +63,7 @@ try{
       
 };
    
-if(shouldCommit){ fs.writeFileSync(bot_file_path,JSON.stringify(pre_js_arr,null,2));
+if(shouldCommit){ fs.writeFileSync(bot_home_path,JSON.stringify(pre_js_arr,null,2));
                   
                   return {
                      ok:true, 
