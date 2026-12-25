@@ -1,24 +1,21 @@
 //use strict;
-import fs from 'node:fs';
-import os from "node:os";
-import path,{ dirname } from 'node:path';
-import { 
-  fileURLToPath, 
-  pathToFileURL
-} from 'node:url';
-import os from "node:os";
-var __dirname = dirname(fileURLToPath(import.meta.url));
-import "../pre_install_check.js";
-import { parseArgs } from "node:util";
-import process from "node:process";
-import { 
+import {
+  fs,
+  os,
+  parseArgs,
   sleep,
   configFetchJs,
   configFetchJson,
-  help
-} from "./configFunc.js";
-
-import verifyGit from "../bots/gitVerify.js";
+  help,
+  verifyGit,
+  process
+} from '../module/modules.js";
+  
+import path,{ dirname } from 'node:path';
+import { 
+  fileURLToPath
+} from 'node:url';
+var __dirname = dirname(fileURLToPath(import.meta.url));
  var verified_response = await verifyGit();
 console.log(verified_response);
 const args = process.argv;
