@@ -1,10 +1,11 @@
-import fs from "node:fs";
+import {
+  fs,
+  os,
+} from '../module/modules.js";
+  
 import path,{ dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 var __dirname = dirname(fileURLToPath(import.meta.url));
-import os from "node:os";
-
-
 
 export default async function verifyReachability(){  
 try{
