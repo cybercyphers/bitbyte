@@ -43,9 +43,9 @@ try{
     var pre_arg = arg;
       var isPast = (parseInt(pre_arg?.lastLive) + 604800000) <= Number(Date.now());
       
-     /* console.log((((typeof arg?.lastLive) !== "number") || isPast));*/
+   /*console.log((((typeof arg?.lastLive) !== "number") || isPast));*/
          
-   if(((typeof arg?.lastLive) !== "number" || typeof arg?.lastLive !== "string") || isPast){
+   if(((typeof arg?.lastLive) !== "number" && typeof arg?.lastLive !== "string") || isPast){
          shouldCommit = true;
         
         pre_arg.lastLive = Date.now();    
@@ -68,7 +68,8 @@ try{
 };
    
 if(shouldCommit){ fs.writeFileSync(bot_home_path,JSON.stringify(pre_js_arr,null,2));
-           console.log("hiii");       
+           //console.log("hiii");  
+                  
                   return {
                      ok:true, 
                      commited: true, 
