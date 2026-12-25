@@ -18,8 +18,8 @@ import {
 } from "./configFunc.js";
 
 import verifyGit from "../bots/gitVerify.js";
- verifyGit();
-
+ var verified_response = await verifyGit();
+console.log(verified_response);
 const args = process.argv;
 const { values, positionals } = parseArgs({
   args: process.argv.slice(1),
