@@ -5,6 +5,7 @@
   "verified": true,
   "category": "WAB",
   "syntax": "terminal",
-  "lastlive": null
+  "lastLive": null,
+  "isLive":null
 }
 ]
