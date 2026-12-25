@@ -41,7 +41,7 @@ try{
    for await(var arg of readObj){
     var pre_arg = arg;
       var isPast = (parseInt(pre_arg?.lastLive) + 604200) >= Number(Date.now());
-      console.log(!arg?.lastLive || isPast);
+      console.log(arg?.lastLive);
          
    if(!arg?.lastLive || isPast){
          shouldCommit = true;
