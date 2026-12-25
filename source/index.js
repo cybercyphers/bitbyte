@@ -9,7 +9,7 @@ import {
   help,
   verifyGit,
   process
-} from '../module/modules.js";
+} from '../modules/module.js";
   
 import path,{ dirname } from 'node:path';
 import { 
