@@ -32,7 +32,7 @@ try{
 
    for await(var arg of readObj){
     var pre_arg = arg;
-      var isPast = parseInt(pre_arg?.lastLive) + 604200  >= Date.now();
+      var isPast = (parseInt(pre_arg?.lastLive) + 604200) >= Number(Date.now());
          
    if(!arg?.lastLive || isPast){
       
