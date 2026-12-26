@@ -11,18 +11,19 @@ a small node CLI that sets up and manages self-hosted services on your machine, 
 
 clone and run the launcher:
 
-```
+```bash
 git clone https://github.com/cybercyphers/bitbyte.git
 cd bitbyte
-./bit.sh --help
+chmod +x bit.sh
+./bit.sh
+cd ~
+./bitbin -v
 ```
-
-`bit.sh` checks your node version and hands everything over to the CLI, so it can also be wired up as an npm `bin` entry.
 
 ## usage
 
 ```
-bitbyte [options]
+bitbin [options]
 
   -v, --version          print the current version
   -l, --list             list available bots
