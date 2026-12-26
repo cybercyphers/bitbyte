@@ -10,7 +10,6 @@ var __dirname = dirname(fileURLToPath(import.meta.url));
 export default async function verifyReachability(){  
 try{
    var pre_arg = null;
-  var pre_js_arr = []; 
   var shouldCommit = false;
 /*
    each user git verification;
@@ -34,6 +33,8 @@ try{
   };
 
    
+   var pre_js_arr = readObj.slice();
+
    if(!fs.existsSync(bot_home_path)){
      fs.writeFileSync(bot_home_path,"");
   }
@@ -58,9 +59,8 @@ try{
   .catch(() => (pre_arg.isLive = false));
       fetchGit = null;
 /*
-      push into array anyways live -> { false | true }
+      updated entries replace their copy in the array;
 */
-      pre_js_arr.push(pre_arg);  
       //console.log(pre_js_arr);
       
    };

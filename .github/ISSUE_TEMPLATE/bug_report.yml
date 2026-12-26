@@ -1,0 +1,37 @@
+name: Bug report
+description: Something in bitbyte is broken or behaving wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you run, what did you expect, and what came out instead? Paste the actual output.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command you ran
+      placeholder: bitbyte --install cypherMd
+    validations:
+      required: true
+  - type: input
+    id: node-version
+    attributes:
+      label: node version
+      placeholder: "22.22.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Android (Termux)
+        - Other
+    validations:
+      required: true

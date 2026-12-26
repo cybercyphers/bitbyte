@@ -1,0 +1,18 @@
+name: Feature request
+description: An idea for bitbyte
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should it do
+      description: Describe the feature and what you would use it for. Keep it concrete, "make it better" is hard to build.
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: Workarounds you tried
+      description: If you are currently solving this another way, describe it here.
+    validations:
+      required: false
