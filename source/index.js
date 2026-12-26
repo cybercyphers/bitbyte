@@ -12,6 +12,7 @@ import {
 } from "../modules/module.js";
   
 import path,{ dirname } from 'node:path';
+import { spawnSync } from "node:child_process";
 import { 
   fileURLToPath
 } from 'node:url';
@@ -103,13 +104,41 @@ else{
 }
 
 if(values?.help){
-  console.log("please wait for an update...");
+  console.log(`usage: bitbyte [options]
+
+  -v, --version              print the current version
+  -l, --list                 list available bots
+  -i, --install <name>       clone the named bot into ./<name>
+  -h, --help                 show this message`);
   process.exit(0);
 }
 //install | clone  route
 
 else if(values.install){
-  fs.writeFileSync(path.join(process.cwd(),(positionals[0] || "index" )),"");
+  var installName = (typeof values.install === "string" && values.install) || positionals[0];
+
+  if(!installName){
+    console.error("--install needs a bot name, run `bitbyte --list` to see the available ones");
+    process.exit(1);
+  }
+
+  var bots = JSON.parse(fs.readFileSync(path.join(__dirname,"../bots","auto_bots.json"),"utf8"));
+  var bot = bots.find((entry) => entry.name === installName);
+
+  if(!bot){
+    console.error(`unknown bot: ${installName}, run \`bitbyte --list\` to see the available ones`);
+    process.exit(1);
+  }
+
+  var target = path.join(process.cwd(), bot.name);
+  var clone = spawnSync("git",["clone", bot.url, target],{ stdio: "inherit" });
+
+  if(clone.status !== 0){
+    console.error(`could not clone ${bot.url}`);
+    process.exit(1);
+  }
+
+  console.log(`${bot.name} installed to ${target}`);
 }
 
   //plugin list route;
@@ -119,10 +148,17 @@ else if(values.list){
     help();
   }else{
     
-  var readContent = fs.readFileSync(path.join(__dirname,"../bots","auto_bots.json"));
-    
-    console.log(JSON.parse(readContent));
+  var readContent = fs.readFileSync(path.join(__dirname,"../bots","auto_bots.json"),"utf8");
+  var listed = JSON.parse(readContent);
+
+  for(var bot of listed){
+    console.log(`${bot.name}
+  repo:     ${bot.url}
+  category: ${bot.category || "unknown"}
+  syntax:   ${bot.syntax || "unknown"}
+  live:     ${bot.isLive === null || bot.isLive === undefined ? "unknown" : bot.isLive}`);
   };
+  }
 }
 
 
