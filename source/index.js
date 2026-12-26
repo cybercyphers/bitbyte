@@ -28,7 +28,7 @@ const args = process.argv;
 //argvs;
 
 const { values, positionals } = parseArgs({
-  args: process.argv.slice(1),
+  args: process.argv.slice(2),
   
   options:{
     version:{
@@ -54,7 +54,7 @@ const { values, positionals } = parseArgs({
 
 
 //nothing
-if(args.length === 1 || args.length < 2){
+if(args.length < 3){
   //console.log(fs.existsSync(license_path));
   
   var readLicense = `MIT License
