@@ -1,3 +1,3 @@
-#!/bin/sh
+#!/bin/bash
 
-if [ ! command -v deno ];then echo "hiii"; fi;
+if ! command -v deno ] then echo "hiii"; fi;
