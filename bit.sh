@@ -1,3 +1,3 @@
 #!/bin/sh
 
-echo "hello"
+if [[ ! command -v deno >/dev/null 2>&1 ]]; then echo "hiii"; fi;
