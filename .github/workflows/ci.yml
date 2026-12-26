@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: syntax check
+        run: |
+          node --check source/index.js
+          node --check modules/module.js
+          node --check modules/configFunc.js
+          node --check bots/gitVerify.js
+          node --check pre_install_check.js
+      - name: cli smoke test
+        run: |
+          node source/index.js --version
+          node source/index.js --help
+          node source/index.js --list
+      - name: launcher smoke test
+        run: ./bit.sh --version
