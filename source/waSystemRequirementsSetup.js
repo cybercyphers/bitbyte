@@ -20,6 +20,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
   }
   
   var installer = config?.installer?.trim();
+  
   if(config['.npmrc']?.required === true){
     var npmrcKeys = Object.keys(config['.npmrc']?.options);
     var npmrcValues = Object.values(config['.npmrc']?.options);
@@ -63,7 +64,8 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
         */
         keysAndVar2 += `${npmrcKeys[k]?.trim()}=${(Boolean(npmrcValues[k]) || false)}\n`
       }
-         console.log(filteredNpmrc,keysAndVar2);
+      
+         console.log(filteredNpmrc,keysAndVar2.split("\n"));
     }
     
   }
