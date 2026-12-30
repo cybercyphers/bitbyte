@@ -74,12 +74,11 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
     npmrcReduceFunc.reduce((accum,curr,ind,arr)=>{
       
       if(curr && curr?.trim()?.indexOf('=') && ind > 0){
-         // var preVal = arr[ind -1];
-        //console.log(preVal,"and",curr);
+         var preVal = arr[ind -1];
+      console.log(preVal,"and",curr);
         
       };
-      var preVal = arr[ind -1];
-        console.log(preVal,"and",curr);
+      
       
     },[])
     }
