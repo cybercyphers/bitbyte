@@ -74,7 +74,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       
       if(curr && curr?.trim()?.indexOf('=') && ind > 0){
            var preVal = arr[ind -1];
-        
+        console.log(preVal.split('='));
     if(preVal?.split('=')[0]?.trim() === curr?.split('=')[0]?.trim()){
            accum.push(curr);
          }
