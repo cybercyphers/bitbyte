@@ -65,7 +65,11 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
         keysAndVar2 += `${npmrcKeys[k]?.trim()}=${(Boolean(npmrcValues[k]) || false)}\n`
       }
       
-         console.log(filteredNpmrc,keysAndVar2.split("\n"));
+      var keyValSplit = keysAndVar2.split("\n");
+
+      var finalArray = [];
+      var npmrcReduceFunc = [...keysAndVar2, ...filteredNpmrc];
+      console.log(npmrcReduceFunc);
     }
     
   }
