@@ -55,7 +55,15 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       .filter(line => line && !line.startsWith('#') && !line.startsWith(';')))
       
        var filteredNpmrc = [...existingKeys];
-        console.log(filteredNpmrc);
+        var keysAndVar2 = "";
+      
+      for(var k = 0; k < npmrcKeys.length; k++){
+        /*
+        loop through keys and set .npmrc any better guess
+        */
+        keysAndVar2 += `${npmrcKeys[k]?.trim()}=${(Boolean(npmrcValues[k]) || false)}\n`
+      }
+         console.log(filteredNpmrc,keysAndVar2);
     }
     
   }
