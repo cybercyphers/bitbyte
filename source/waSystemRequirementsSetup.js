@@ -67,20 +67,23 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       
       var keyValSplit = keysAndVar2.split("\n");
 
-      var finalArray = [];
       var npmrcReduceFunc = [...keyValSplit, ...filteredNpmrc];
 
       /*reducing and unque func*/
-    npmrcReduceFunc.reduce((accum,curr,ind,arr)=>{
+    var finalAccum = finalnpmrcReduceFunc.reduce((accum,curr,ind,arr)=>{
       
       if(curr && curr?.trim()?.indexOf('=') && ind > 0){
          var preVal = arr[ind -1];
-      console.log(preVal,"and",curr);
-        
+         if(preVal[0]?.trim() === curr[0]?.trim()){
+           accum.push(curr);
+         }
+           return accum; 
       };
       
       
-    },[])
+    },[]);
+
+      console.log(finalAccum);
     }
     
   }
