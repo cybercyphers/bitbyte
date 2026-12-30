@@ -70,7 +70,11 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       var finalArray = [];
       var npmrcReduceFunc = [...keyValSplit, ...filteredNpmrc];
     npmrcReduceFunc.reduce((accum,curr,ind,arr)=>{
-      console.log(accum);
+      if(curr && curr?.trim()?.indexOf('=') && ind > 0 && arr[ind -1]){
+          var preVal = arr[ind -1];
+        console.log(preVal);
+      };
+      
     },[])
     }
     
