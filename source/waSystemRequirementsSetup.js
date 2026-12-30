@@ -68,7 +68,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       var keyValSplit = keysAndVar2.split("\n");
 
       var finalArray = [];
-      var npmrcReduceFunc = [...keyVarSplit, ...filteredNpmrc];
+      var npmrcReduceFunc = [...keyValSplit, ...filteredNpmrc];
       console.log(npmrcReduceFunc);
     }
     
