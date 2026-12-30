@@ -69,10 +69,13 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
 
       var finalArray = [];
       var npmrcReduceFunc = [...keyValSplit, ...filteredNpmrc];
+
+      /*reducing and unque func*/
     npmrcReduceFunc.reduce((accum,curr,ind,arr)=>{
+      
       if(curr && curr?.trim()?.indexOf('=') && ind > 0 && arr[ind -1]){
           var preVal = arr[ind -1];
-        console.log(preVal);
+        console.log(preVal,"and",curr);
       };
       
     },[])
