@@ -70,7 +70,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       var npmrcReduceFunc = [...keyValSplit, ...filteredNpmrc];
 
       /*reducing and unque func*/
-    var finalAccum = finalnpmrcReduceFunc.reduce((accum,curr,ind,arr)=>{
+    var finalAccum = npmrcReduceFunc.reduce((accum,curr,ind,arr)=>{
       
       if(curr && curr?.trim()?.indexOf('=') && ind > 0){
          var preVal = arr[ind -1];
