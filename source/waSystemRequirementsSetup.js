@@ -55,7 +55,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       .filter(line => line && !line.startsWith('#') && !line.startsWith(';')))
       
        var filteredNpmrc = [...existingKeys];
-        
+        console.log(filteredNpmrc);
     }
     
   }
