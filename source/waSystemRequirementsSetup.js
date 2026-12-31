@@ -164,7 +164,7 @@ export default async function satisfyWaRequirements(config={},format){
         config,
         pre_install: {
           package: (config?.pre_install_packageManager?.required
-                    ? (config?.pre_install_packageManager?.package?.trim()+"@"+config?.pre_install_packageManager?.version?.trim())
+                    ? config?.pre_install_packageManager?.package?.trim()+"@"+config?.pre_install_packageManager?.version?.trim()
                     : null
                    )
         }
@@ -172,7 +172,6 @@ export default async function satisfyWaRequirements(config={},format){
         timestamp: Date.now()
       }
     }
-  }
 
   if(format === "noauth"){
  /*  
