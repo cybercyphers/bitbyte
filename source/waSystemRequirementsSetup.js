@@ -90,10 +90,12 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
         seenSet.add(key_0);
         unseenSet.add(String(curr?.trim()));
       }
-      console.log(unseenSet);
-      return accum;
+      //console.log(unseenSet);
+      return [...unseenSet]
     },[]);
-    
+      /*cleanup your ass, you aint a weakset*/
+    seenSet.clear();
+    unseenSet.clear();
   console.log(finalAccum);
     }
     
