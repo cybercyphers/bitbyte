@@ -70,15 +70,11 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       var seenSet = new Set();
       var unseenSet = new Set();
       var npmrcReduceFunc = [...keyValSplit, ...filteredNpmrc];
-      var valSimilar_0_arr = [];
-
-      
+     
       var npmrcReduceFunc1 = npmrcReduceFunc.filter(dirt=>{
-  if(dirt?.trim()?.indexOf('=') !== -1){
-    valSimilar_0_arr.push(dirt?.split('=')[0]?.trim());
-  };
        return (dirt?.trim() !== '' && dirt?.trim() !== '\n' && dirt?.indexOf('=') !== -1);
       });
+      
       /*reducing and unque func*/   
     var finalAccum = npmrcReduceFunc1.reduce((accum,curr,ind,arr)=>{
       var key_0 = curr?.split('=')[0]?.trim();
@@ -97,6 +93,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
     seenSet.clear();
     unseenSet.clear();
   console.log(String(finalAccum?.join("\n")));
+      console.log(config);
       //continued soon
       
     }
