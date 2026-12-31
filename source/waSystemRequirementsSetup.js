@@ -73,7 +73,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       /*reducing and unque func*/
     var finalAccum = npmrcReduceFunc.reduce((accum,curr,ind,arr)=>{
       
-      if(curr && curr !== '' && curr?.trim()?.indexOf('=') && ind > 0){
+      if(curr && curr !== '' && curr?.trim()?.indexOf('=') !== -1 && ind > 0){
            var preVal = arr[ind -1];
         console.log(preVal.split('=')[0]?.trim());
     if(preVal?.split('=')[0]?.trim() === curr?.split('=')[0]?.trim()){
