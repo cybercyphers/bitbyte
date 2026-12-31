@@ -81,10 +81,11 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       
       if(curr && ind > 0){
          //console.log(curr);
+     var preVal = null;
        //console.log(preVal?.split('=')[0]?.trim(),"anddddd", curr?.split('=')[0]?.trim());
         
-    for(var k = ind; (k > 0 && k !== 0); k--){
-      var preVal = arr[ind - k];   
+    for(var k = ind; (k > 0 && k <= 0); k--){
+    preVal = arr[ind - k];   
       if(curr?.split('=')[0]?.trim() === preVal?.split('=')[0]?.trim()){
       
            accum.push(curr);
