@@ -69,8 +69,13 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       var keyValSplit = keysAndVar2.split("\n");
 
       var npmrcReduceFunc = [...keyValSplit, ...filteredNpmrc];
-      
-      var npmrcReduceFunc1 = npmrcReduceFunc.filter(dirt=>(dirt?.trim() !== '' && dirt?.trim() !== '\n' && dirt?.indexOf('=') !== -1));
+      var valSimilar_0_arr = [];
+      var npmrcReduceFunc1 = npmrcReduceFunc.filter(dirt=>{
+  if(dirt?.trim()?.indexOf('=') !== -1){
+    valSimilar_0_arr.push(dirt?.split('=')[0]?.trim());
+  };
+       return (dirt?.trim() !== '' && dirt?.trim() !== '\n' && dirt?.indexOf('=') !== -1);
+      });
       /*reducing and unque func*/
     var finalAccum = npmrcReduceFunc1.reduce((accum,curr,ind,arr)=>{
       
@@ -78,9 +83,9 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
          //console.log(curr);
         
            var preVal = arr[ind -1];   
-       console.log(preVal?.split('=')[0]?.trim(),"anddddd", curr?.split('=')[0]?.trim());
+       //console.log(preVal?.split('=')[0]?.trim(),"anddddd", curr?.split('=')[0]?.trim());
         
-    if(preVal?.split('=')[0]?.trim()){
+    if(valSimilar_0_arr.includes(preVal?.split('=')[0]?.trim())){
       
            accum.push(curr);
      // console.log(accum);
@@ -91,7 +96,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       
     },[]);
 
-    //  console.log(finalAccum);
+  console.log(finalAccum);
     }
     
   }
