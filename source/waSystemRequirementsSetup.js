@@ -15,9 +15,11 @@ export default async function satisfyWaRequirements(config={},format){
   --sW subcommand is also inly deploying whatsapp bots
   */
   if(config?.category?.trim()?.toLowerCase() !== "wab"){
-    console.error(`--sW can only run whatsapp bots, try other commands`);
-    process.exitCode = 1;
-    return;
+    
+    return {
+       ok:false,
+       reason: `--sW can only run whatsapp bots, try other commands`
+     }
   }
 
   var installer = config?.installer?.trim();
@@ -108,17 +110,13 @@ export default async function satisfyWaRequirements(config={},format){
       if(!values.silent){
         console.log(`done.`);
       };
-
-      //continued soon
-
     }
 
   }
 
 
   if(format === "noauth"){
-
-
+    
   }
   else if(format === "sessiononly"){
 
