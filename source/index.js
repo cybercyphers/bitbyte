@@ -14,7 +14,7 @@ import {
   createRequire,
   spawn
 } from "../modules/module.js";
-
+import runWab from "./WAB/waSystemSelection.js";
 import {
   parseJson
 } from "../modules/configFunc.js";
