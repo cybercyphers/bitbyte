@@ -71,7 +71,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       var npmrcReduceFunc = [...keyValSplit, ...filteredNpmrc];
 
       /*reducing and unque func*/
-      console.log(npmrcReducdFunc);
+      console.log(npmrcReduceFunc);
     var finalAccum = npmrcReduceFunc.reduce((accum,curr,ind,arr)=>{
       
       if(curr && curr !== '' && curr?.trim()?.indexOf('=') !== -1 && ind > 0){
