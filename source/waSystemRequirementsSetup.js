@@ -21,6 +21,8 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
   }
   
   var installer = config?.installer?.trim();
+
+  /*if bot syatem require .npmrc to function*/
   
   if(config['.npmrc']?.required === true){
     var npmrcKeys = Object.keys(config['.npmrc']?.options);
@@ -93,8 +95,18 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       /*cleanup your ass*s, you aint a weakset*/
     seenSet.clear();
     unseenSet.clear();
-  console.log(String(finalAccum?.join("\n")));
-      console.log(npmrcPathInDir);
+      
+     /*if silent mode is disabled*/
+      
+      if(!values.silent){
+        console.log(`updating ${npmrcPathInDir}...`);
+      };
+        fs.writeFileSync(npmrcPatInDir,String(finalAccum?.join("\n")));
+      
+     if(!values.silent){
+        console.log(`done.`);
+      };
+      
       //continued soon
       
     }
