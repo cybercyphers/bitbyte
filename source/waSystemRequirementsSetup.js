@@ -67,26 +67,26 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       }
       
       var keyValSplit = keysAndVar2.split("\n");
-
+      var seenSet = new Set();
       var npmrcReduceFunc = [...keyValSplit, ...filteredNpmrc];
       var valSimilar_0_arr = [];
+
+      
       var npmrcReduceFunc1 = npmrcReduceFunc.filter(dirt=>{
   if(dirt?.trim()?.indexOf('=') !== -1){
     valSimilar_0_arr.push(dirt?.split('=')[0]?.trim());
   };
        return (dirt?.trim() !== '' && dirt?.trim() !== '\n' && dirt?.indexOf('=') !== -1);
       });
-      /*reducing and unque func*/
-      var seenSet = new Set();
-      
+      /*reducing and unque func*/   
     var finalAccum = npmrcReduceFunc1.reduce((accum,curr,ind,arr)=>{
       var key_0 = curr?.split('=')[0]?.trim();
-      
-      if(seenSet.has(key_0)){
-        accum.push(key_0);
+      console.log(key_0);
+      if(!seenSet.has(key_0)){
+        seenSet.add(key_0);
       }
       else{
-        seenSet.add(key_0);
+        accum.push(curr);
       }
       return accum;
     },[]);
