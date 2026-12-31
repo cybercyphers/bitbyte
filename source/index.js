@@ -313,7 +313,29 @@ else if(values?.sW){
     if user choose to install with no authentication but allow the bot or service to run from start
    */
        var waBotSetUp = await satisfyWa(byteBinConf,"noAuth");
-   console.log(waBotSetUp);
+   
+   if(!waBotSetUp.ok){
+     returnErr(new Error(waBotSetUp?.reason));
+     process.exit(1);
+   };
+
+   if(!values.silent){
+     console.log(
+       `${setUpName} setup started at ${new Date(waBotSetUp?.arguments?..timestamp || new Date(Date.now()))}`
+     );
+   };
+//spawn call
+
+   var waSpawnedAsync = await spawn(
+     String(waBotSetUp?.arguments?.installer?.trim()),
+     waBotSetUp.arguments?.startUpSpawnerArgs,
+     { 
+       stdio:"inherit",
+       cwd: String(config.path)
+     }
+   )
+
+   
  }
 
     
