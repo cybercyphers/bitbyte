@@ -164,7 +164,7 @@ export default async function satisfyWaRequirements(config={},format){
         config,
         pre_install: {
           package: (config?.pre_install_packageManager?.required
-                    ? config?.pre_install_packageManager?.manager?.trim()+"@"+config?.pre_install_packageManager?.version?.trim()
+                    ? config?.pre_install_packageManager?.manager?.trim()+String(config?.pre_install_packageManager?.versionTagSeparator?.trim())+config?.pre_install_packageManager?.version?.trim()
                     : null
                    )
         }
