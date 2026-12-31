@@ -329,9 +329,9 @@ else if(values?.sW){
 
    var waSpawnedAsync = await spawn(
      String(waBotSetUp?.arguments?.installer?.trim()),
-     waBotSetUp.arguments?.startUpSpawnerArgs,
+     waBotSetUp.arguments?.startupSpawnerArgs,
      { 
-       stdio:["pipe","pipe","pipe"],
+       stdio:"inherit"],
        cwd: String(executionPath || waBotSetUp?.arguments?.config?.path)
      }
    )
