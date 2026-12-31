@@ -101,7 +101,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       if(!values.silent){
         console.log(`updating ${npmrcPathInDir}...`);
       };
-        fs.writeFileSync(npmrcPatInDir,String(finalAccum?.join("\n")));
+        fs.writeFileSync(npmrcPathInDir,String(finalAccum?.join("\n")));
       
      if(!values.silent){
         console.log(`done.`);
