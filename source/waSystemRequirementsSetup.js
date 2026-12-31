@@ -79,18 +79,18 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       /*reducing and unque func*/
     var finalAccum = npmrcReduceFunc1.reduce((accum,curr,ind,arr)=>{
       
-      if(curr && curr !== '' && ind > 0){
+      if(curr && ind > 0){
          //console.log(curr);
-        
-           var preVal = arr[ind -1];   
        //console.log(preVal?.split('=')[0]?.trim(),"anddddd", curr?.split('=')[0]?.trim());
         
-    if(valSimilar_0_arr.includes(preVal?.split('=')[0]?.trim())){
+    for(var k = ind; (k > 0 && k !== 0); k--){
+      var preVal = arr[ind - k];   
+      if(curr?.split('=')[0]?.trim() === preVal?.split('=')[0]?.trim()){
       
            accum.push(curr);
      // console.log(accum);
          }
-           
+      }
       };
       return accum; 
       
