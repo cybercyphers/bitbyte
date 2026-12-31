@@ -80,7 +80,8 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
            var preVal = arr[ind -1];   
        //console.log(preVal?.split('=')[0]?.trim(),"anddddd", curr?.split('=')[0]?.trim());
         
-    if(preVal?.split('=')[0]?.trim() === curr?.split('=')[0]?.trim()){
+    if(preVal?.split('=')[0]?.trim()){
+      
            accum.push(curr);
       console.log(accum);
          }
