@@ -71,13 +71,11 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       var npmrcReduceFunc = [...keyValSplit, ...filteredNpmrc];
 
       /*reducing and unque func*/
-      console.log(npmrcReduceFunc);
     var finalAccum = npmrcReduceFunc.reduce((accum,curr,ind,arr)=>{
       
       if(curr && curr !== '' && curr?.indexOf('=') !== -1 && ind > 0){
-           var preVal = arr[ind -1];
-        //console.log(preVal.split('=')[0]?.trim());
-        
+         console.log(curr);
+           var preVal = arr[ind -1];   
     if(preVal?.split('=')[0]?.trim() === curr?.split('=')[0]?.trim()){
            accum.push(curr);
          }
