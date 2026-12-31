@@ -312,7 +312,8 @@ else if(values?.sW){
     /*
     if user choose to install with no authentication but allow the bot or service to run from start
    */
-       var botDetails = await satisfyWa(byteBinConf,"noAuth");
+       var waBotSetUp = await satisfyWa(byteBinConf,"noAuth");
+   console.log(waBotSetUp);
  }
 
     
