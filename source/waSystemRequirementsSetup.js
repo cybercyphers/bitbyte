@@ -162,6 +162,11 @@ export default async function satisfyWaRequirements(config={},format){
         installer,
         startupSpawnerArgs,
         config,
+        pre_install:{
+          install_required: config?.pre_install_packageManager?.required,
+          package: config?.pre_install_packageManager?.package?.trim()+{config?.pre_install_packageManager?.version?.trim()
+        }
+                    }
         timestamp: Date.now()
       }
     }
