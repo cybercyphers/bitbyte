@@ -277,7 +277,7 @@ else if(values?.sW){
       process.exit(1);
     }
     byteBinConf.path = String(executionPath);
-
+     
     if(!byteBinConf.allowBytebinSetUp){
       console.error(`ByteBin setup has been disabled by the Author, please choose another program`);
   
@@ -290,12 +290,13 @@ else if(values?.sW){
     force:true
   })
       console.log(`${executionPath} removed....done.`);
-   process.exitCode = 1;  
+   process.exit(1);
+      
   }catch(err){
     if(err){
       console.log(`failed revoking ${executionPath}, manually revoke from your directory tree to save resource if not needed`);
     }
-  process.exitCode = 1
+  process.exit(1);
     }
   }
 }
@@ -306,7 +307,7 @@ else if(values?.sW){
    
   if ((activeFlags.length > 4 ) || positionals.length > 0) {
     returnErr(new Error('subcommand call --no-auth cannot include any other value'));
-    process.exitCode =1;
+    process.exit(1);
   }
     /*
     if user choose to install with no authentication but allow the bot or service to run from start
