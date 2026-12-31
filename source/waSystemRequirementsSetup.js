@@ -160,6 +160,7 @@ export default async function satisfyWaRequirements(config={},format){
       arguments:{
         installer,
         startupSpawnerArgs,
+        config,
         timestamp: Date.now()
       }
     }
