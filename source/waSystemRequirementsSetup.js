@@ -68,6 +68,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       
       var keyValSplit = keysAndVar2.split("\n");
       var seenSet = new Set();
+      var unseenSet = new Set();
       var npmrcReduceFunc = [...keyValSplit, ...filteredNpmrc];
       var valSimilar_0_arr = [];
 
@@ -87,8 +88,9 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       }
       else{
         seenSet.add(key_0);
+        unseenSet.add(String(curr?.trim()));
       }
-      console.log(seenSet);
+      console.log(unseenSet);
       return accum;
     },[]);
     
