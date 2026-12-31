@@ -67,7 +67,8 @@ try{
 
 } catch (err) {
   if(String(err?.code)?.trim()?.toUpperCase() === 'ERR_PARSE_ARGS_UNKNOWN_OPTION'){
-   help();
+   console.error(`${err.message}, run bytebin --help to see the valid options`);
+   process.exit(1);
   }
   else{
     returnErr(err);

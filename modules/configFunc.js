@@ -89,7 +89,7 @@ fs.existsSync(home_dir_path)
               );
   
   if(!filePath){
-    throw new Error("the file path provided does not e ists in your directory");
+    throw new Error("the file path provided does not exist in your directory");
   };
   
   var readFileContent= null;

@@ -17,6 +17,7 @@ export default async function satisfyWaRequirements(config={},format){
 if(config?.category?.trim()?.toLowerCase() !== "wab"){
    console.error(`--sW can only run whatsapp bots, try other commands`);
     process.exitCode = 1;
+    return;
   }
   
   var installer = config?.installer?.trim();
