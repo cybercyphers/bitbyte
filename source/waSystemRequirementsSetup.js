@@ -87,13 +87,13 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
         unseenSet.add(String(curr?.trim()));
       }
       //console.log(unseenSet);
-      return [...unseenSet]
+      return accum.push(...unseenSet);
     },[]);
       /*cleanup your ass*s, you aint a weakset*/
     seenSet.clear();
     unseenSet.clear();
   console.log(String(finalAccum?.join("\n")));
-      console.log(config);
+      console.log(npmrcPathInDir);
       //continued soon
       
     }
