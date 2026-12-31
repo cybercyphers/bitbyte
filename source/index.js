@@ -12,6 +12,7 @@ import {
   spawnSync,
   returnErr,
   createRequire,
+  spawn
 } from "../modules/module.js";
 import satisfyWa from "./waSystemRequirementsSetup.js"
 import {
