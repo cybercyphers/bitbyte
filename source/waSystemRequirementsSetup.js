@@ -69,9 +69,10 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       var keyValSplit = keysAndVar2.split("\n");
 
       var npmrcReduceFunc = [...keyValSplit, ...filteredNpmrc];
-
+      
+      var npmrcReduceFunc1 = npmrcReduceFunc.filter(dirt=>(dirt?.trim() !== '' && dirt?.trim() !== '\n' && dirt?.indexOf('=') !== -1));
       /*reducing and unque func*/
-    var finalAccum = npmrcReduceFunc.reduce((accum,curr,ind,arr)=>{
+    var finalAccum = npmrcReduceFunc1.reduce((accum,curr,ind,arr)=>{
       
       if(curr && curr !== '' && curr?.indexOf('=') !== -1 && ind > 0){
          //console.log(curr);
