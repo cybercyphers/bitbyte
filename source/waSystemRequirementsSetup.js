@@ -84,14 +84,14 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
      var preVal = null;
        //console.log(preVal?.split('=')[0]?.trim(),"anddddd", curr?.split('=')[0]?.trim());
         
-    for(var k = parseInt(ind); k > 0; k--){
+for(var k = parseInt(ind); k > 0; k--){
     preVal = arr[ind - k];   
-      //console.log(k);
+      console.log(preVal);
       
-      if(curr?.split('=')[0]?.trim() === preVal?.split('=')[0]?.trim()){
-      
+if(curr?.split('=')[0]?.trim() === preVal?.split('=')[0]?.trim()){
            accum.push(curr);
      // console.log(accum);
+  
          }
       }
       };
