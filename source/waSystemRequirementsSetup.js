@@ -30,7 +30,8 @@ export default async function satisfyWaRequirements(config={},format){
 
     var npmrcPathInDir = config['.npmrc'].hasNpmrc ? config['.npmrc'].npmrcPath : `${config?.path}/.npmrc`;
   
-    var npmrcSplit = (config['.npmrc']?.npmrcPath || '=');
+    var npmrcSplit = (config['.npmrc']?.npmrcPath?.trim() || '=');
+    
   if(!fs.existsSync(npmrcPathInDir) || !(fs?.readFileSync(npmrcPathInDir,"utf8")?.trim())){
       //console.log(npmrcKeys,npmrcValues);
       //store values
@@ -80,7 +81,7 @@ export default async function satisfyWaRequirements(config={},format){
 
       /*reducing and unque func*/
       var finalAccum = npmrcReduceFunc1.reduce((accum,curr,ind,arr)=>{
-          var key_0 = curr?.split('=')[0]?.trim();
+          var key_0 = curr?.split(npmrcSplit)[0]?.trim();
 
           if(seenSet.has(key_0)){
             accum.push(curr);
