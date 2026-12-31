@@ -321,7 +321,7 @@ else if(values?.sW){
 
    if(!values.silent){
      console.log(
-       `${setUpName} setup started at ${new Date(waBotSetUp?.arguments?.timestamp || new Date(Date.now()))}`
+       `${setupName} setup started at ${new Date(waBotSetUp?.arguments?.timestamp || new Date(Date.now()))}`
      );
    };
 //spawn call
