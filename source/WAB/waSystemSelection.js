@@ -1,7 +1,9 @@
-    /*
+import satisfyWa from "./WAB/waSystemRequirementsSetup.js"
+
+/*
     if user choose to install with no authentication but allow the bot or service to run from start
    */
-  
+  export default async function runWab(){
        var waBotSetUp = await satisfyWa(byteBinConf,"noAuth");
    
    if(!waBotSetUp.ok){
@@ -26,4 +28,5 @@
        stdio:"inherit",
        cwd: String(executionPath || waBotSetUp?.arguments?.config?.path)
      }
-   )
+   );
+  };
