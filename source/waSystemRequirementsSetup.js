@@ -11,7 +11,8 @@ var __dirname = dirname(fileURLToPath(import.meta.url));
 import { fs } from "../modules/module.js";
 
 
-
+/*clean, cleanup cleanup your ass*/
+process.stdout.write("\x1Bc");
 /*
  strict whatsapp system setup, begins
 */
