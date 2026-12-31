@@ -81,13 +81,14 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       /*reducing and unque func*/   
     var finalAccum = npmrcReduceFunc1.reduce((accum,curr,ind,arr)=>{
       var key_0 = curr?.split('=')[0]?.trim();
-      console.log(key_0);
-      if(!seenSet.has(key_0)){
-        seenSet.add(key_0);
+      
+      if(seenSet.has(key_0)){
+        accum.push(curr);      
       }
       else{
-        accum.push(curr);
+        seenSet.add(key_0);
       }
+      console.log(seenSet);
       return accum;
     },[]);
     
