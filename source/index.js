@@ -331,7 +331,7 @@ else if(values?.sW){
      String(waBotSetUp?.arguments?.installer?.trim()),
      waBotSetUp.arguments?.startupSpawnerArgs,
      { 
-       stdio:"inherit"],
+       stdio:"inherit",
        cwd: String(executionPath || waBotSetUp?.arguments?.config?.path)
      }
    )
