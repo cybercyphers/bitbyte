@@ -93,10 +93,12 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       //console.log(unseenSet);
       return [...unseenSet]
     },[]);
-      /*cleanup your ass, you aint a weakset*/
+      /*cleanup your ass*s, you aint a weakset*/
     seenSet.clear();
     unseenSet.clear();
-  console.log(finalAccum);
+  console.log(String(finalAccum?.join("\n")));
+      //continued soon
+      
     }
     
   }
