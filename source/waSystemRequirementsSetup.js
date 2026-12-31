@@ -74,14 +74,15 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       /*reducing and unque func*/
     var finalAccum = npmrcReduceFunc1.reduce((accum,curr,ind,arr)=>{
       
-      if(curr && curr !== '' && curr?.indexOf('=') !== -1 && ind > 0){
+      if(curr && curr !== '' && ind > 0){
          //console.log(curr);
         
            var preVal = arr[ind -1];   
-        console.log(preVal?.split('=')[0]?.trim(),"anddddd", curr?.split('=')[0]?.trim());
+       //console.log(preVal?.split('=')[0]?.trim(),"anddddd", curr?.split('=')[0]?.trim());
         
     if(preVal?.split('=')[0]?.trim() === curr?.split('=')[0]?.trim()){
            accum.push(curr);
+      console.log(accum);
          }
            
       };
