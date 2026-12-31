@@ -165,7 +165,7 @@ else if (values?.install) {
     bots = JSON.parse(readRegistry);
   } catch {
     console.error("the bytebin registry file has been tampered with, re-installation is required");
-    process.exitCode = 1;
+    process.exit(1);
   }
 
   var bot = bots.find((entry) => entry.name?.toLowerCase()?.trim() === installName?.trim()?.toLowerCase());
@@ -211,7 +211,7 @@ fs.mkdirSync(String(pre_path_popped),{
     if(!values.silent){
      console.log(`${installName} already exists in ${target} directory`);
     };
-    process.exitCode = 1;
+    process.exit(1);
   };
   
   if(!values.silent){
@@ -239,7 +239,7 @@ else if(values?.sW){
     console.error(
       `unknown bot: ${setupName}, run \`bytebin --list\` to see the available ones`
     );
-    process.exitCode = 1;
+    process.exit(1);
   };
 
   if((!values.dir || !fs.existsSync(setupName)) && !fs.existsSync(path.join(os.homedir(),setupName))){
@@ -309,35 +309,7 @@ else if(values?.sW){
   if ((activeFlags.length > 4 ) || positionals.length > 0) {
     returnErr(new Error('subcommand call --no-auth cannot include any other value'));
     process.exit(1);
-  }
-    /*
-    if user choose to install with no authentication but allow the bot or service to run from start
-   */
-       var waBotSetUp = await satisfyWa(byteBinConf,"noAuth");
-   
-   if(!waBotSetUp.ok){
-     returnErr(new Error(waBotSetUp?.reason));
-     process.exit(1);
-   };
-
-   if(!values.silent){
-     console.log(
-       `${setupName} setup started at ${new Date(waBotSetUp?.arguments?.timestamp || new Date(Date.now()))}`
-     );
-   };
-//spawn call
-   console.dir(waBotSetUp,{
-     depth:null
-   });
-     process.exit(0);
-   var waSpawnedAsync = await spawn(
-     String(waBotSetUp?.arguments?.installer?.trim()),
-     waBotSetUp.arguments?.startupSpawnerArgs,
-     { 
-       stdio:"inherit",
-       cwd: String(executionPath || waBotSetUp?.arguments?.config?.path)
-     }
-   )
+  };
 
    
  }
