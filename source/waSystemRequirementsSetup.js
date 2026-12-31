@@ -89,8 +89,8 @@ export default async function satisfyWaRequirements(config={},format){
             unseenSet.add(String(curr?.trim()));
           }
           //console.log(unseenSet);
-          var finalAccumulator = (accum.length === 0 ? accum.push(...unseenSet) : [...unseenSet]);
-          return finalAccumulator;
+          
+          return [...unseenSet];
         },[]);
       /*cleanup your ass*s, you aint a weakset*/
       seenSet.clear();
