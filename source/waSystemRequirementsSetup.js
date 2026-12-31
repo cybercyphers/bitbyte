@@ -87,7 +87,8 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
         unseenSet.add(String(curr?.trim()));
       }
       //console.log(unseenSet);
-      return accum.push(...unseenSet);
+      var finalAccumulator = (accum.length === 0 ? accum.push(...unseenSet) : [...unseenSet]);
+      return finalAccumulator;
     },[]);
       /*cleanup your ass*s, you aint a weakset*/
     seenSet.clear();
