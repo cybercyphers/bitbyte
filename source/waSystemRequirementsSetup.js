@@ -86,7 +86,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
         
 for(var k = parseInt(ind); k > 0; k--){
     preVal = arr[ind - k];   
-      console.log(preVal);
+      console.log(curr,preVal);
       
 if(curr?.split('=')[0]?.trim() === preVal?.split('=')[0]?.trim()){
            accum.push(curr);
