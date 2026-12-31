@@ -77,28 +77,20 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
        return (dirt?.trim() !== '' && dirt?.trim() !== '\n' && dirt?.indexOf('=') !== -1);
       });
       /*reducing and unque func*/
+      var seenSet = new Set();
+      
     var finalAccum = npmrcReduceFunc1.reduce((accum,curr,ind,arr)=>{
+      var key_0 = curr?.split('=')[0]?.trim();
       
-      if(curr && ind > 0){
-         //console.log(curr);
-     var preVal = null;
-       //console.log(preVal?.split('=')[0]?.trim(),"anddddd", curr?.split('=')[0]?.trim());
-        
-for(var k = parseInt(ind); k > 0; k--){
-    preVal = arr[ind - k];   
-      console.log(curr);
-      
-if(curr?.split('=')[0]?.trim() === preVal?.split('=')[0]?.trim()){
-           accum.push(curr);
-     // console.log(accum);
-  
-         }
+      if(seenSet.has(key_0)){
+        accum.push(key_0);
       }
-      };
-      return accum; 
-      
+      else{
+        seenSet.add(key_0);
+      }
+      return accum;
     },[]);
-
+    
   console.log(finalAccum);
     }
     
