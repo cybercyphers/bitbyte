@@ -14,7 +14,7 @@ import {
   createRequire,
   spawn
 } from "../modules/module.js";
-import satisfyWa from "./waSystemRequirementsSetup.js"
+
 import {
   parseJson
 } from "../modules/configFunc.js";
