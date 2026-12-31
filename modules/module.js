@@ -17,10 +17,15 @@ import {
   returnErr
 } from './configFunc.js';
 import verifyGit from '../bots/gitVerify.js';
-import { spawnSync } from "node:child_process";
+import {
+  spawnSync,
+  spawn
+       } from "node:child_process";
 const home_dir_path =  path.join(os.homedir(), ".bytebin");
 const system_dir_path = path.join(__dirname, "../bots", "auto_bots.json");
 import { createRequire } from "node:module";
+
+
 export {
   fs,
   os,
@@ -35,5 +40,6 @@ export {
   returnErr,
   system_dir_path,
   home_dir_path,
-  createRequire
+  createRequire,
+  spawn
 };
