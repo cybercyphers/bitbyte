@@ -332,7 +332,7 @@ else if(values?.sW){
      waBotSetUp.arguments?.startUpSpawnerArgs,
      { 
        stdio:"inherit",
-       cwd: String(config.path)
+       cwd: String(waBotSetUp?.arguments?.config?.path)
      }
    )
 
