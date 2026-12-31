@@ -78,12 +78,12 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
          //console.log(curr);
         
            var preVal = arr[ind -1];   
-       //console.log(preVal?.split('=')[0]?.trim(),"anddddd", curr?.split('=')[0]?.trim());
+       console.log(preVal?.split('=')[0]?.trim(),"anddddd", curr?.split('=')[0]?.trim());
         
     if(preVal?.split('=')[0]?.trim()){
       
            accum.push(curr);
-      console.log(accum);
+     // console.log(accum);
          }
            
       };
@@ -91,7 +91,7 @@ if(config?.category?.trim()?.toLowerCase() !== "wab"){
       
     },[]);
 
-      console.log(finalAccum);
+    //  console.log(finalAccum);
     }
     
   }
