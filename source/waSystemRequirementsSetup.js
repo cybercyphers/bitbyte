@@ -29,8 +29,9 @@ export default async function satisfyWaRequirements(config={},format){
     var npmrcValues = Object.values(config['.npmrc']?.options);
 
     var npmrcPathInDir = config['.npmrc'].hasNpmrc ? config['.npmrc'].npmrcPath : `${config?.path}/.npmrc`;
-
-    if(!fs.existsSync(npmrcPathInDir) || !(fs?.readFileSync(npmrcPathInDir,"utf8")?.trim())){
+  
+    var npmrcSplit = (config['.npmrc']?.npmrcPath || '=');
+  if(!fs.existsSync(npmrcPathInDir) || !(fs?.readFileSync(npmrcPathInDir,"utf8")?.trim())){
       //console.log(npmrcKeys,npmrcValues);
       //store values
       var keysAndVar = "";
@@ -39,7 +40,7 @@ export default async function satisfyWaRequirements(config={},format){
         /*
         loop through keys and set .npmrc any better guess
         */
-        keysAndVar += `${npmrcKeys[i]?.trim()}=${(Boolean(npmrcValues[i]) || false)}\n`
+        keysAndVar += `${npmrcKeys[i]?.trim()+ npmrcSplit +(Boolean(npmrcValues[i]) || false)}\n`
       }
       if(!values.silent){
         console.log("setting .npmrc configuration....");
@@ -65,7 +66,7 @@ export default async function satisfyWaRequirements(config={},format){
         /*
         loop through keys and set .npmrc any better guess
         */
-        keysAndVar2 += `${npmrcKeys[k]?.trim()}=${(Boolean(npmrcValues[k]) || false)}\n`
+        keysAndVar2 += `${npmrcKeys[k]?.trim()+ npmrcSplit+ (Boolean(npmrcValues[k]) || false)}\n`
       }
 
       var keyValSplit = keysAndVar2.split("\n");
