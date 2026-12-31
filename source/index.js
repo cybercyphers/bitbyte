@@ -331,8 +331,8 @@ else if(values?.sW){
      String(waBotSetUp?.arguments?.installer?.trim()),
      waBotSetUp.arguments?.startUpSpawnerArgs,
      { 
-       stdio:"inherit",
-       cwd: String(waBotSetUp?.arguments?.config?.path)
+       stdio:["pipe","pipe","pipe"],
+       cwd: String(executionPath || waBotSetUp?.arguments?.config?.path)
      }
    )
 
