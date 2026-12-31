@@ -9,7 +9,14 @@ from "node:path";
 import { fileURLToPath } from "node:url";
 var __dirname = dirname(fileURLToPath(import.meta.url));
 import { fs } from "../modules/module.js";
+
+
+
+/*
+ strict whatsapp system setup, begins
+*/
 export default async function satisfyWaRequirements(config={},format){
+  try{
   format = format ? format?.trim()?.toLowerCase() : null
   /*
   --sW subcommand is also inly deploying whatsapp bots
@@ -113,9 +120,58 @@ export default async function satisfyWaRequirements(config={},format){
     }
 
   }
+   var installer = (
+     config?.installer?.trim() 
+                    || 
+                    config?.startUpMain?.trim()
+                    ||
+                    "npm"
+                   );
+  
+   var mainFilePath = 
+     (config.mainEntry
+     ? 
+     String(config.mainEntry)?.trim()
+     : 
+     fs.existsSync(`${config.path}/index.js`)
+     ?
+     `${config.path}/index.js`
+     :
+     fs.existsSync(`${config.path}/main.js`)
+     ?
+     `${config.path}/main.js`
+     :
+     null);
 
+     var startupSpawnerArgs = (config?.startUpArgs) ? (config?.startUpArgs) : mainFilePath ? [ mainFilePath?.trim() ] : null
+  if( 
+    !startupSpawnerArgs
+    ||
+    !mainFilePath
+  ){
+    return {
+      ok:false,
+      reason: `The selected bot temporarily has no way to startup in configuration file, please wait for an update or select a new Whatsapp bot`
+    }
+  }
+  else{
+    return {
+      ok:true,
+      arguments:{
+        installer,
+        startupSpawnerArgs,
+        timestamp: Date.now()
+      }
+    }
+  }
 
   if(format === "noauth"){
+ /*  
+if user decides to setup the system with no authentication method
+*/
+     return {
+       ok:true, 
+     }
     
   }
   else if(format === "sessiononly"){
@@ -123,5 +179,11 @@ export default async function satisfyWaRequirements(config={},format){
   }
   else{
     //console.log(config);
+  }
+  }catch(e){
+    return {
+      ok:false,
+      reason:(e?.stack ?? String(e))
+    }
   }
 };
