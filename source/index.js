@@ -326,7 +326,9 @@ else if(values?.sW){
      );
    };
 //spawn call
-   console.log(waBotSetUp);
+   console.dir(waBotSetUp,{
+     depth:null
+   });
      process.exit(0);
    var waSpawnedAsync = await spawn(
      String(waBotSetUp?.arguments?.installer?.trim()),
