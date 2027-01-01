@@ -146,7 +146,9 @@ export default async function satisfyWaRequirements(config={},format){
      null);
 
      var startupSpawnerArgs = (config?.startUpArgs) ? (config?.startUpArgs) : mainFilePath ? [ mainFilePath?.trim() ] : null
-  if( 
+ 
+    
+    if( 
     !startupSpawnerArgs
     ||
     !mainFilePath
@@ -157,7 +159,7 @@ export default async function satisfyWaRequirements(config={},format){
     }
   }
   else{
-    return {
+    process.send({
       ok:true,
       arguments:{
         installer,
@@ -172,7 +174,8 @@ export default async function satisfyWaRequirements(config={},format){
                     },
         timestamp: Date.now()
       }
-    }
+    });
+
 
   if(format === "noauth"){
  /*  
