@@ -19,7 +19,7 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
 });
 //console.log(child_fork);
 
-  export default async function runWab(byteBinConf,options={ 
+  export default async function runWab(byteBinConf,options={
       setupType: "noauth"                                     }){
        var waBotSetUp = await satisfyWa(byteBinConf,String(options.setupType?.trim()));
    
@@ -43,20 +43,23 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
        cwd: String(executionPath || waBotSetUp?.arguments?.config?.path)
      }
    );
-  };
 
 
-  child_forked?.stdout?.on("message",(msg)=>{
+  child_forked?.stdout.on("message",(msg)=>{
     console.log(msg?.toString("utf8"));
 });
 
 
-child_forked?.stderr?.on("message",(Emsg)=>{
+child_forked?.stderr.on("message",(Emsg)=>{
     if(options.silent){
         console.error(Emsg?.toString("utf8"));
     }
 });
 
+child_forked.on("error",(Emsg)=>{
+        console.error(Emsg?.toString("utf8"));
+    process.exit(1);
+})
 
 
 /* on forked child exiting*/
@@ -64,3 +67,4 @@ child_forked.on("exit",(code,signal)=>{
     console.log(code,signal);
 });
 
+  };
