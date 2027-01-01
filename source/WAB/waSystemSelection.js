@@ -1,10 +1,15 @@
-
+import
+path,
+{ dirname }
+from "node:path";
+import { fileURLToPath } from "node:url";
+var __dirname = dirname(fileURLToPath(import.meta.url));
 import { fork } from "node:child_process";
 /*
     if user choose to install with no authentication but allow the bot or service to run from start
    */
 
-var child_fork = await fork("./waSystemRequirementsSetup.js");
+var child_fork = await fork(path.join(__dirname,".","waSystemRequirementsSetup.js"));
 console.log(child_fork);
 
   export default async function runWab(byteBinConf,setupType="noauth"){
