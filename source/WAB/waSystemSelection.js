@@ -23,7 +23,7 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
     stdio:["pipe","pipe","pipe","ipc"]
 });
       
- var pid = paraeInt(child_forked?.pid);
+ var pid = parseInt(child_forked?.pid);
       /*satisfyWa(byteBinConf,String(options.setupType?.trim()));*/
    
    
