@@ -53,7 +53,7 @@ const promiseData = await new Promise((resolve)=>{
     child_forked.on("message",(msg)=>{
          resolve({
             ok:true,
-            message: msg
+            message: [ msg ]
         });
         
     });
@@ -73,13 +73,15 @@ child_forked.on("exit",async(code,signal)=>{
     if(code !== 0){
          resolve({ 
            ok:false,
-          reason: `forked child pid:${pid} exited with code ${String(code)} and signal ${String(signal)}`
+           signal,
+           reason: `forked child pid:${pid} exited with code ${String(code)}`
        });
     }
     else{
          resolve({
             ok:true,
-            message:`forked child pid:${pid} exited with code ${String(code)} and signal ${String(signal)}`
+            signal,
+            message:[`forked child pid:${pid} exited with code ${String(code)}`]
         });
     };
 });
