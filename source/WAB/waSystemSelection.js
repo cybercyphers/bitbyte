@@ -22,6 +22,8 @@ const isChildAlive = (child)=>{
 var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup.js"),{
     stdio:["pipe","pipe","pipe","ipc"]
 });
+      
+ var pid = paraeInt(child_forked?.pid);
       /*satisfyWa(byteBinConf,String(options.setupType?.trim()));*/
    
    
@@ -62,7 +64,18 @@ child_forked.on("error",(Emsg)=>{
 
 /* on forked child exiting*/
 child_forked.on("exit",(code,signal)=>{
-    console.log(code,signal);
+    if(code !=== 0){
+       return { 
+           ok:false,
+          reason: `forked child pid:${pid} exited with code ${String(code)} and signal ${String(signal)}`
+       };
+    }
+    else{
+        return { 
+            ok:true,
+            message:`forked child pid:${pid} exited with code ${String(code)} and signal ${String(signal)}`
+        };
+    };
 });
 
   };
