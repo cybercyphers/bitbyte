@@ -315,9 +315,10 @@ else if(values?.sW){
     process.exit(1);
   };
    
-   var waRunning = await runWab(byteBinConf,{
+   var waRunner= await runWab(byteBinConf,{
      setupType: "noAuth"
    });
+   console.log(waRunner);
  }
 
     
