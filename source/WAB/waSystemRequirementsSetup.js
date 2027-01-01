@@ -176,10 +176,8 @@ export default async function satisfyWaRequirements(config={},format){
         }
                     },
         timestamp: Date.now()
-      }
     });
-
-
+  }
   if(format === "noauth"){
  /*  
 if user decides to setup the system with no authentication method
