@@ -61,7 +61,7 @@ child_forked.on("error",(Emsg)=>{
     process.exit(1);
 })
 
-
+var extMsg = "";
 /* on forked child exiting*/
 child_forked.on("exit",(code,signal)=>{
     console.log(code);
@@ -73,12 +73,14 @@ child_forked.on("exit",(code,signal)=>{
        };
     }
     else{
-        console.log(code);
-        return { 
+        extMsg = {
             ok:true,
             message:`forked child pid:${pid} exited with code ${String(code)} and signal ${String(signal)}`
         };
     };
 });
 
+      if(extMsg){
+          return extMsg;
+      }
   };
