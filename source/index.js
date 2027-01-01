@@ -316,7 +316,8 @@ else if(values?.sW){
   };
    
    var waRunner= await runWab(byteBinConf,{
-     setupType: "noAuth"
+     setupType: "noAuth",
+     cmd: "install"
    });
    console.log(waRunner);
  }
