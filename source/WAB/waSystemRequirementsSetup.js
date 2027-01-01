@@ -17,6 +17,9 @@ process.stdout.write("\x1Bc");
 /*
  strict whatsapp system setup, begins
 */
+
+process.send({ hello:"hello"})
+
 export default async function satisfyWaRequirements(config={},format){
   try{
   format = format ? format?.trim()?.toLowerCase() : null
