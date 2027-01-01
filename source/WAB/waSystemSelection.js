@@ -21,7 +21,7 @@ const isChildAlive = (child)=>{
   }){
   /*child call*/
 var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup.js"),{
-    stdio:["pipe","pipe","pipe","ipc"]
+    stdio:["pipe","inherit","inherit","ipc"]
 });
       
  var pid = parseInt(child_forked?.pid);
@@ -46,7 +46,8 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
    );
 */
 
-    
+    const promiseData = await new Promise((resolve)=>{
+        
     child_forked.on("message",(msg)=>{
         console.log(msg);
     });
@@ -59,7 +60,7 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
 
 /* on forked child exiting*/
 child_forked.on("exit",async(code,signal)=>{
-const promiseData = await new Promise((resolve,reject)=>{     
+     
     if(code !== 0){
          reject({ 
            ok:false,
