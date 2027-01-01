@@ -47,11 +47,8 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
 */
 
 const promiseData = await new Promise((resolve,reject)=>{      
-    child_forked?.stderr?.on("message",(EMsg)=>{
-        console.error(Emsg);
-    });
-
-    child_forked?.stdout?.on("message",(msg)=>{
+    
+    child_forked?.on("message",(msg)=>{
         console.log(msg);
     });
 
