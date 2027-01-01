@@ -44,7 +44,7 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
      }
    );
 */
-      var promiseData =await new Promise((resolve,reject)=>{
+      var promiseData = await new Promise((resolve,reject)=>{
      var stdErrData = [];
           
   child_forked?.stdout.on("message",(msg)=>{
@@ -60,10 +60,12 @@ child_forked?.stderr.on("message",(Emsg)=>{
 });
 
 child_forked.on("error",(Emsg)=>{
-        console.error(Emsg);
-    process.exit(1);
-})
+    reject(Emsg);
+});
 
+      });
+//promise ends here
+      
 /* on forked child exiting*/
 child_forked.on("exit",(code,signal)=>{
     console.log(promiseData);
@@ -81,5 +83,5 @@ child_forked.on("exit",(code,signal)=>{
         };
     };
 });
-      });
+      
   };
