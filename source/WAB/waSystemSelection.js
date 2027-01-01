@@ -75,6 +75,6 @@ child_forked.on("exit",(code,signal)=>{
         };
     };
 });
-}); //pise system ends
-      
+}); //promise system ends
+      return promiseData;
   };
