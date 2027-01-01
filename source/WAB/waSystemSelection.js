@@ -68,7 +68,7 @@ child_forked.on("error",(Emsg)=>{
       
 /* on forked child exiting*/
 child_forked.on("exit",(code,signal)=>{
-    console.log(promiseData);
+    console.log(promiseData,code,signal);
     
     if(code !== 0){
        return { 
