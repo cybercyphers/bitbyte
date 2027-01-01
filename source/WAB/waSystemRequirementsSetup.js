@@ -9,7 +9,10 @@ path,
 from "node:path";
 import { fileURLToPath } from "node:url";
 var __dirname = dirname(fileURLToPath(import.meta.url));
-import { fs } from "../../modules/module.js";
+import {
+  fs,
+  procSend
+} from "../../modules/module.js";
 
 
 /*clean, cleanup cleanup your ass*/
@@ -24,12 +27,20 @@ process.on("message",async(msg)=>{
       if(!values?.silent){
       console.error("Caught an internal server bug, please report tp be dealt with.");  
       }
-      process.exit(1);
+      /*
+      panic level, immediete exit i think too bad to continue from this level on this type of bug encountered
+      */
+      
+      procSend({
+        ok:false,
+        panicCode: 1,
+        reason: "Caught an internal server bug, please report tp be dealt with."
+      })
         
     }
     
    var waInstalledModules = await setup_and_install_wa_modules(msg?.cmd?.config,msg?.cmd?.format?.trim?.toLowerCase());
-    console.log(waInstalledModules);
+    procSend(waInstalledModules);
   }
 })
 
