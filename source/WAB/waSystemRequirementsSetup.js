@@ -18,11 +18,23 @@ import { fs } from "../../modules/module.js";
  strict whatsapp system setup, begins
 */
 
-process.on("message",(msg)=>{
-  console.log(msg);
+process.on("message",async(msg)=>{
+  if(msg?.cmd?.prompt?.trim()?.toLowerCase() === "install"){
+    if(typeof msg?.cmd?.config !== "object"){
+      if(!values?.silent){
+      console.error("Caught an internal server bug, please report tp be dealt with.");  
+      }
+      process.exit(1);
+        
+    }
+    
+   var waInstalledModules = await setup_and_install_wa_modules(msg?.cmd?.config,msg?.cmd?.format?.trim?.toLowerCase());
+    console.log(waInstalledModules);
+  }
 })
 
-export default async function satisfyWaRequirements(config={},format){
+
+export default async function setup_and_install_wa_modules(config={},format){
   try{
   format = format ? format?.trim()?.toLowerCase() : null
   /*
@@ -126,7 +138,9 @@ export default async function satisfyWaRequirements(config={},format){
       };
     }
 
-  }
+  };//.npmrc setup ends its reign
+
+    
    var installer = (
      config?.installer?.trim() 
                     || 
@@ -150,9 +164,24 @@ export default async function satisfyWaRequirements(config={},format){
      :
      null);
 
-     var startupSpawnerArgs = (config?.startUpArgs) ? (config?.startUpArgs) : mainFilePath ? [ mainFilePath?.trim() ] : null
- 
-    
+     var startupSpawnerArgs = (config?.startUpArgs) ? (config?.startUpArgs) : mainFilePath ? [ mainFilePath?.trim() ] : null;
+
+    catch(e){
+    return {
+      ok:false,
+      reason:(e?.stack ?? String(e))
+    }
+   }
+  }; //install finction ends;
+
+
+
+
+
+
+
+async function startWaSystem(){
+    try{
     if( 
     !startupSpawnerArgs
     ||
@@ -201,4 +230,4 @@ if user decides to setup the system with no authentication method
       reason:(e?.stack ?? String(e))
     }
   }
-};
+}
