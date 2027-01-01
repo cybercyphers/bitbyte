@@ -8,12 +8,20 @@ import { fork } from "node:child_process";
 /*
     if user choose to install with no authentication but allow the bot or service to run from start
    */
+//child alive check
+const isChildAlive = (child)=>{
+    return Boolean(child?.exitCode === null && child?.signalCode === null && child?.killed === false);
+};
 
-var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup.js"));
+/*child call*/
+var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup.js"),{
+    stdio:["pipe","pipe","pipe","ipc"]
+});
 //console.log(child_fork);
 
-  export default async function runWab(byteBinConf,setupType="noauth"){
-       var waBotSetUp = await satisfyWa(byteBinConf,String(setupType?.trim()));
+  export default async function runWab(byteBinConf,options={ 
+      setupType: "noauth"                                     }){
+       var waBotSetUp = await satisfyWa(byteBinConf,String(options.setupType?.trim()));
    
    if(!waBotSetUp.ok){
      returnErr(new Error(waBotSetUp?.reason));
@@ -38,16 +46,18 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
   };
 
 
+  child_forked?.stdout?.on("message",(msg)=>{
+    console.log(msg?.toString("utf8"));
+});
 
 
+child_forked?.stderr?.on("message",(Emsg)=>{
+    if(options.silent){
+        console.error(Emsg?.toString("utf8"));
+    }
+});
 
 
-
-//child alive check
-
-const isChildAlive = (child)=>{
-    return Boolean(child?.exitCode === null && child?.signalCode === null && child?.killed === false);
-};
 
 /* on forked child exiting*/
 child_forked.on("exit",(code,signal)=>{
