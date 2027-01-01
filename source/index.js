@@ -310,8 +310,9 @@ else if(values?.sW){
     returnErr(new Error('subcommand call --no-auth cannot include any other value'));
     process.exit(1);
   };
-   var waRunning = await runWab(byteBinConf,"noAuth");
-   console.dir(waRunning,{depth:null});
+   
+   //var waRunning = await runWab(byteBinConf,"noAuth");
+   //console.dir(waRunning,{depth:null});
  }
 
     
