@@ -17,7 +17,8 @@ const isChildAlive = (child)=>{
 //console.log(child_fork);
 
   export default async function runWab(byteBinConf,options={
-      setupType: "noauth"                                     }){
+      setupType: "noauth"             
+  }){
   /*child call*/
 var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup.js"),{
     stdio:["pipe","pipe","pipe","ipc"]
@@ -44,32 +45,10 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
      }
    );
 */
-      var promiseData = await new Promise((resolve,reject)=>{
-     var stdErrData = [];
-          
-  child_forked.on("message",(msg)=>{
-    resolve(msg);
-});
-
-
-/*child_forked?.stderr.on("message",(Emsg)=>{
-       stdErrData.push(Emsg);
-    /*if(!options.silent){
-        console.error(Emsg);
-    }
-});*/
-
-child_forked.on("error",(Emsg)=>{
-    reject(Emsg);
-});
-
-      });
-//promise ends here
       
 /* on forked child exiting*/
 child_forked.on("exit",(code,signal)=>{
-    console.log(promiseData,code,signal);
-    
+    console.log(code);
     if(code !== 0){
        return { 
            ok:false,
