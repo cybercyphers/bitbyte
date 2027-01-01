@@ -13,28 +13,26 @@ const isChildAlive = (child)=>{
     return Boolean(child?.exitCode === null && child?.signalCode === null && child?.killed === false);
 };
 
-/*child call*/
-var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup.js"),{
-    stdio:["pipe","pipe","pipe","ipc"]
-});
+
 //console.log(child_fork);
 
   export default async function runWab(byteBinConf,options={
       setupType: "noauth"                                     }){
-       var waBotSetUp = await satisfyWa(byteBinConf,String(options.setupType?.trim()));
+  /*child call*/
+var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup.js"),{
+    stdio:["pipe","pipe","pipe","ipc"]
+});
+      /*satisfyWa(byteBinConf,String(options.setupType?.trim()));*/
    
-   if(!waBotSetUp.ok){
-     returnErr(new Error(waBotSetUp?.reason));
-     process.exit(1);
-   };
+   
 
-   if(!values.silent){
+   if(options.silent){
      console.log(
        `${setupName} setup started at ${new Date(waBotSetUp?.arguments?.timestamp || new Date(Date.now()))}`
      );
    };
 /*spawn call*/
-     process.exit(0);
+      
    var waSpawnedAsync = await spawn(
      String(waBotSetUp?.arguments?.installer?.trim()),
      waBotSetUp.arguments?.startupSpawnerArgs,
