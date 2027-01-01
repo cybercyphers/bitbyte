@@ -17,16 +17,22 @@ const isChildAlive = (child)=>{
 //console.log(child_fork);
 
   export default async function runWab(byteBinConf,options={
-      setupType: "noauth"             
+      setupType: "noauth"
   }){
   /*child call*/
 var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup.js"),{
     stdio:["pipe","inherit","inherit","ipc"]
 });
       
- var pid = parseInt(child_forked?.pid);
+ var pid = (parseInt(child_forked?.pid) || null);
     //console.log(child_forked);  /*satisfyWa(byteBinConf,String(options.setupType?.trim()));*/
-   
+      if(options.cmd){
+          
+   child_forked.send({
+       cmd: options.cmd?.trim()
+   });
+          
+      };
    
 
    /*if(options.silent){
