@@ -314,7 +314,7 @@ else if(values?.sW){
    var waRunning = await runWab(byteBinConf,{
      setupType: "noAuth"
    });
-   //console.dir(waRunning,{depth:null});
+  console.dir(waRunning,{depth:null});
  }
 
     
