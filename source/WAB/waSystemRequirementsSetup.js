@@ -18,7 +18,9 @@ import { fs } from "../../modules/module.js";
  strict whatsapp system setup, begins
 */
 
-process.send({ hello:"hello"})
+process.on("message",(msg)=>{
+  console.log(msg);
+})
 
 export default async function satisfyWaRequirements(config={},format){
   try{
