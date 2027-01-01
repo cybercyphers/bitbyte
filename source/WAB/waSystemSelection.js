@@ -24,7 +24,7 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
 });
       
  var pid = parseInt(child_forked?.pid);
-    console.log(pid);  /*satisfyWa(byteBinConf,String(options.setupType?.trim()));*/
+    console.log(child_forked);  /*satisfyWa(byteBinConf,String(options.setupType?.trim()));*/
    
    
 
