@@ -1,8 +1,12 @@
-import satisfyWa from "./WAB/waSystemRequirementsSetup.js"
+
 import { fork } from "node:child_process";
 /*
     if user choose to install with no authentication but allow the bot or service to run from start
    */
+
+var child_fork = await fork("./WAB/waSystemRequirementsSetup.js");
+console.log(child_fork);
+
   export default async function runWab(byteBinConf,setupType="noauth"){
        var waBotSetUp = await satisfyWa(byteBinConf,String(setupType?.trim()));
    
