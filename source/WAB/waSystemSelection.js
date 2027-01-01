@@ -64,7 +64,7 @@ child_forked.on("error",(Emsg)=>{
 
 /* on forked child exiting*/
 child_forked.on("exit",(code,signal)=>{
-    if(code !=== 0){
+    if(code !== 0){
        return { 
            ok:false,
           reason: `forked child pid:${pid} exited with code ${String(code)} and signal ${String(signal)}`
