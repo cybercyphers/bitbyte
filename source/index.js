@@ -48,8 +48,12 @@ var home_dir_path =  path.join(os.homedir(), ".bytebin");
     CLI reads the same file instead of a cwd copy that never gets updated*/
 var system_dir_path = path.join(__dirname, "../bots", "auto_bots.json");
 
-//nothing
-if (args.length < 3) {
+
+//auto func
+
+(async()=>{
+  
+  if (args.length < 3) {
   //console.log(fs.existsSync(license_path));
  const licensePath = path.join(__dirname,"..","LICENSE");
   
@@ -320,6 +324,7 @@ else if(values?.sW){
   }
   
 }
+})(); //automatically run function on startup
 
 
 
