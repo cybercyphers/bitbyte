@@ -46,6 +46,10 @@ console.log(child_fork);
 //child alive check
 
 const isChildAlive(child)=>{
-    return Boolean(child.exitCode === null && child.signalCode === null);
+    return Boolean(child?.exitCode === null && child?.signalCode === null && child?.killed === false);
 };
+
+child_forked.on("exit",(code,signal)=>{
+    console.log(code,signal);
+});
 
