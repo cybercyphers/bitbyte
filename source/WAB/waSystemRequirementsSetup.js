@@ -9,7 +9,7 @@ path,
 from "node:path";
 import { fileURLToPath } from "node:url";
 var __dirname = dirname(fileURLToPath(import.meta.url));
-import { fs } from "../..modules/module.js";
+import { fs } from "../../modules/module.js";
 
 
 /*clean, cleanup cleanup your ass*/
