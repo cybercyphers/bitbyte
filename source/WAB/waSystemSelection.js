@@ -47,17 +47,17 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
       var promiseData = await new Promise((resolve,reject)=>{
      var stdErrData = [];
           
-  child_forked?.stdout.on("message",(msg)=>{
-    console.log(msg);
+  child_forked.on("message",(msg)=>{
+    resolve(msg);
 });
 
 
-child_forked?.stderr.on("message",(Emsg)=>{
+/*child_forked?.stderr.on("message",(Emsg)=>{
        stdErrData.push(Emsg);
     /*if(!options.silent){
         console.error(Emsg);
-    }*/
-});
+    }
+});*/
 
 child_forked.on("error",(Emsg)=>{
     reject(Emsg);
