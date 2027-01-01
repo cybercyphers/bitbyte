@@ -1,5 +1,5 @@
 import satisfyWa from "./WAB/waSystemRequirementsSetup.js"
-
+import { fork } from "node:child_process";
 /*
     if user choose to install with no authentication but allow the bot or service to run from start
    */
