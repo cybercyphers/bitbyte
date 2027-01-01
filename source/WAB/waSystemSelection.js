@@ -9,8 +9,8 @@ import { fork } from "node:child_process";
     if user choose to install with no authentication but allow the bot or service to run from start
    */
 
-var child_fork = await fork(path.join(__dirname,".","waSystemRequirementsSetup.js"));
-console.log(child_fork);
+var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup.js"));
+//console.log(child_fork);
 
   export default async function runWab(byteBinConf,setupType="noauth"){
        var waBotSetUp = await satisfyWa(byteBinConf,String(setupType?.trim()));
@@ -45,10 +45,11 @@ console.log(child_fork);
 
 //child alive check
 
-const isChildAlive(child)=>{
+const isChildAlive = (child)=>{
     return Boolean(child?.exitCode === null && child?.signalCode === null && child?.killed === false);
 };
 
+/* on forked child exiting*/
 child_forked.on("exit",(code,signal)=>{
     console.log(code,signal);
 });
