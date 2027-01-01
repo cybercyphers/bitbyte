@@ -46,20 +46,23 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
    );
 */
 
+      
+
+const promiseData = await new Promise((resolve)=>{
     
     child_forked.on("message",(msg)=>{
-        return {
+         resolve({
             ok:true,
             message: msg
-        };
+        });
         
     });
 
     child_forked.on("error",(e)=>{
-       return {
+        resolve({
            ok:false,
            reason: e
-       }
+       });
     });
 
 
@@ -68,17 +71,19 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
 child_forked.on("exit",async(code,signal)=>{
      
     if(code !== 0){
-         return{ 
+         resolve({ 
            ok:false,
           reason: `forked child pid:${pid} exited with code ${String(code)} and signal ${String(signal)}`
-       };
+       });
     }
     else{
-         return {
+         resolve({
             ok:true,
             message:`forked child pid:${pid} exited with code ${String(code)} and signal ${String(signal)}`
-        };
+        });
     };
 });
-      
+    
+}); //promise system ends its reign;
+      return promiseData;
   };
