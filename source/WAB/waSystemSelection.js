@@ -26,14 +26,14 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
    
    
 
-   if(options.silent){
+   /*if(options.silent){
      console.log(
        `${setupName} setup started at ${new Date(waBotSetUp?.arguments?.timestamp || new Date(Date.now()))}`
      );
-   };
+   };*/
 /*spawn call*/
       
-   var waSpawnedAsync = await spawn(
+   /*var waSpawnedAsync = await spawn(
      String(waBotSetUp?.arguments?.installer?.trim()),
      waBotSetUp.arguments?.startupSpawnerArgs,
      { 
@@ -41,7 +41,7 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
        cwd: String(executionPath || waBotSetUp?.arguments?.config?.path)
      }
    );
-
+*/
 
   child_forked?.stdout.on("message",(msg)=>{
     console.log(msg?.toString("utf8"));
@@ -49,7 +49,7 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
 
 
 child_forked?.stderr.on("message",(Emsg)=>{
-    if(options.silent){
+    if(!options.silent){
         console.error(Emsg?.toString("utf8"));
     }
 });
