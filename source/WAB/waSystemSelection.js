@@ -73,6 +73,7 @@ child_forked.on("exit",(code,signal)=>{
        };
     }
     else{
+        console.log(code);
         return { 
             ok:true,
             message:`forked child pid:${pid} exited with code ${String(code)} and signal ${String(signal)}`
