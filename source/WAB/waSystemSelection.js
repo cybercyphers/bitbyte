@@ -24,7 +24,7 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
 });
       
  var pid = parseInt(child_forked?.pid);
-    console.log(child_forked);  /*satisfyWa(byteBinConf,String(options.setupType?.trim()));*/
+    //console.log(child_forked);  /*satisfyWa(byteBinConf,String(options.setupType?.trim()));*/
    
    
 
@@ -64,7 +64,7 @@ child_forked.on("error",(Emsg)=>{
 var extMsg = "";
 /* on forked child exiting*/
 child_forked.on("exit",(code,signal)=>{
-    console.log(code);
+    //console.log(code);
     
     if(code !== 0){
        return { 
@@ -79,7 +79,7 @@ child_forked.on("exit",(code,signal)=>{
         };
     };
 });
-
+conslle.log(extMsg);
       if(extMsg){
           return extMsg;
       }
