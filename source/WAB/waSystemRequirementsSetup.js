@@ -166,6 +166,17 @@ export default async function setup_and_install_wa_modules(config={},format){
 
      var startupSpawnerArgs = (config?.startUpArgs) ? (config?.startUpArgs) : mainFilePath ? [ mainFilePath?.trim() ] : null;
 
+      if(
+    !startupSpawnerArgs
+    ||
+    !mainFilePath
+  ){
+    return {
+      ok:false,
+      reason: `The selected bot temporarily has no way to startup in configuration file, please wait for an update or select a new Whatsapp bot`
+    }
+  }
+
     catch(e){
     return {
       ok:false,
@@ -180,20 +191,10 @@ export default async function setup_and_install_wa_modules(config={},format){
 
 
 
-async function startWaSystem(){
+async function startWaSystem(config={}){
     try{
-    if( 
-    !startupSpawnerArgs
-    ||
-    !mainFilePath
-  ){
-    return {
-      ok:false,
-      reason: `The selected bot temporarily has no way to startup in configuration file, please wait for an update or select a new Whatsapp bot`
-    }
-  }
-  else{
-    process.send({
+  
+    /*process.send({
       ok:true,
       arguments:{
         installer,
@@ -207,22 +208,18 @@ async function startWaSystem(){
         }
                     },
         timestamp: Date.now()
-    });
-  }
+    });*/
+  
   if(format === "noauth"){
  /*  
 if user decides to setup the system with no authentication method
 */
-     return {
-       ok:true, 
-     }
-    
   }
   else if(format === "sessiononly"){
-
+    //soon to update
   }
   else{
-    //console.log(config);
+    //soon to update
   }
   }catch(e){
     return {
