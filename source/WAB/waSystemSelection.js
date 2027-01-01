@@ -60,7 +60,7 @@ const promiseData = await new Promise((resolve,reject)=>{
     });
     
 /* on forked child exiting*/
-child_forked.on("exit",(code,signal)=>{
+/*child_forked.on("exit",(code,signal)=>{
     console.log(code);
     if(code !== 0){
        return { 
@@ -74,7 +74,7 @@ child_forked.on("exit",(code,signal)=>{
             message:`forked child pid:${pid} exited with code ${String(code)} and signal ${String(signal)}`
         };
     };
-});
+});*/
 }); //promise system ends
       return promiseData;
   };
