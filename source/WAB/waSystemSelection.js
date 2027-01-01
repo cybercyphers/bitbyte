@@ -46,18 +46,18 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
 */
 
   child_forked?.stdout.on("message",(msg)=>{
-    console.log(msg?.toString("utf8"));
+    console.log(msg);
 });
 
 
 child_forked?.stderr.on("message",(Emsg)=>{
     if(!options.silent){
-        console.error(Emsg?.toString("utf8"));
+        console.error(Emsg);
     }
 });
 
 child_forked.on("error",(Emsg)=>{
-        console.error(Emsg?.toString("utf8"));
+        console.error(Emsg);
     process.exit(1);
 })
 
