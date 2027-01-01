@@ -36,3 +36,16 @@ console.log(child_fork);
      }
    );
   };
+
+
+
+
+
+
+
+//child alive check
+
+const isChildAlive(child)=>{
+    return;
+};
+
