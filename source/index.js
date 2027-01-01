@@ -311,7 +311,9 @@ else if(values?.sW){
     process.exit(1);
   };
    
-   //var waRunning = await runWab(byteBinConf,"noAuth");
+   var waRunning = await runWab(byteBinConf,{
+     setupType: "noAuth"
+   });
    //console.dir(waRunning,{depth:null});
  }
 
