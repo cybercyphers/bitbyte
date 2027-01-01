@@ -29,7 +29,7 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
       if(options.cmd){
           
    child_forked.send({
-       cmd: options.cmd?.trim()
+       cmd: options.cmd
    });
           
       };
