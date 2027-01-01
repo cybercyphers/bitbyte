@@ -48,12 +48,12 @@ var child_forked = await fork(path.join(__dirname,".","waSystemRequirementsSetup
 
 const promiseData = await new Promise((resolve,reject)=>{      
     
-    child_forked?.on("message",(msg)=>{
+    child_forked.on("message",(msg)=>{
         console.log(msg);
     });
 
-    child_forked?.on("error",(e)=>{
-        reject(e);
+    child_forked.on("error",(e)=>{
+        console.error(e);
     });
     
 /* on forked child exiting*/
