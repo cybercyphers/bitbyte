@@ -79,7 +79,7 @@ child_forked.on("exit",(code,signal)=>{
         };
     };
 });
-conslle.log(extMsg);
+console.log(extMsg);
       if(extMsg){
           return extMsg;
       }
