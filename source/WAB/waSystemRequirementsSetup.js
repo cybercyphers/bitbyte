@@ -188,13 +188,13 @@ export default async function setup_and_install_wa_modules(config={},format){
     }
   }
 
-    catch(e){
+  }catch(e){
     return {
       ok:false,
       reason:(e?.stack ?? String(e))
     }
    }
-  }; //install finction ends;
+  }; //install function ends;
 
 
 
