@@ -115,9 +115,14 @@ fs.existsSync(home_dir_path)
 //processSend short function for child_process.fork
 
 export function procSend(conf={ 
-  ok:false
+  ok:null,
+  reason: null
 }){
-   return process.send(conf);
+  try{
+   return process?.send(conf);
+  }catch(e){
+    return config;
+  }
 };
 
 
