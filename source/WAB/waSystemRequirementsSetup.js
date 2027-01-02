@@ -36,15 +36,17 @@ process.on("message",async(msg)=>{
       procSend({
         ok:false,
         panicCode: 1,
+        code: 1,
         reason: "Caught an internal server bug, please report tp be dealt with."
       })
-        
+        process.exit();
     }
     
    var waInstalledModules = await setup_and_install_wa_modules(msg?.cmd?.config,msg?.cmd?.format?.trim?.toLowerCase());
     //console.log(waInstalledModules);
     
     procSend(waInstalledModules);
+    process.exit();
   }
 })
 
