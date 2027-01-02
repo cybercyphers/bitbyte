@@ -40,6 +40,7 @@ process.on("message",async(msg)=>{
     }
     
    var waInstalledModules = await setup_and_install_wa_modules(msg?.cmd?.config,msg?.cmd?.format?.trim?.toLowerCase());
+    console.log(waInstalledModules);
     procSend(waInstalledModules);
   }
 })
