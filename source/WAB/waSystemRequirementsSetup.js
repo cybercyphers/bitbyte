@@ -13,7 +13,9 @@ import {
   fs
 } from "../../modules/module.js";
 
-import { procSend } from "../../modules/configFunc.js";
+import { 
+  procSend
+} from "../../modules/configFunc.js";
 
 /*clean, cleanup cleanup your ass*/
 //process.stdout.write("\x1Bc");
@@ -40,7 +42,8 @@ process.on("message",async(msg)=>{
     }
     
    var waInstalledModules = await setup_and_install_wa_modules(msg?.cmd?.config,msg?.cmd?.format?.trim?.toLowerCase());
-    console.log(waInstalledModules);
+    //console.log(waInstalledModules);
+    
     procSend(waInstalledModules);
   }
 })
