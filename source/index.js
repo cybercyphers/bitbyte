@@ -12,8 +12,9 @@ import {
   spawnSync,
   returnErr,
   createRequire,
+  spawn
 } from "../modules/module.js";
-import satisfyWa from "./waSystemRequirementsSetup.js"
+import runWab from "./WAB/waSystemSelection.js";
 import {
   parseJson
 } from "../modules/configFunc.js";
@@ -47,8 +48,12 @@ var home_dir_path =  path.join(os.homedir(), ".bytebin");
     CLI reads the same file instead of a cwd copy that never gets updated*/
 var system_dir_path = path.join(__dirname, "../bots", "auto_bots.json");
 
-//nothing
-if (args.length < 3) {
+
+//auto func
+
+(async()=>{
+  
+  if (args.length < 3) {
   //console.log(fs.existsSync(license_path));
  const licensePath = path.join(__dirname,"..","LICENSE");
   
@@ -164,7 +169,7 @@ else if (values?.install) {
     bots = JSON.parse(readRegistry);
   } catch {
     console.error("the bytebin registry file has been tampered with, re-installation is required");
-    process.exitCode = 1;
+    process.exit(1);
   }
 
   var bot = bots.find((entry) => entry.name?.toLowerCase()?.trim() === installName?.trim()?.toLowerCase());
@@ -210,7 +215,7 @@ fs.mkdirSync(String(pre_path_popped),{
     if(!values.silent){
      console.log(`${installName} already exists in ${target} directory`);
     };
-    process.exitCode = 1;
+    process.exit(1);
   };
   
   if(!values.silent){
@@ -238,7 +243,7 @@ else if(values?.sW){
     console.error(
       `unknown bot: ${setupName}, run \`bytebin --list\` to see the available ones`
     );
-    process.exitCode = 1;
+    process.exit(1);
   };
 
   if((!values.dir || !fs.existsSync(setupName)) && !fs.existsSync(path.join(os.homedir(),setupName))){
@@ -277,7 +282,7 @@ else if(values?.sW){
       process.exit(1);
     }
     byteBinConf.path = String(executionPath);
-
+     
     if(!byteBinConf.allowBytebinSetUp){
       console.error(`ByteBin setup has been disabled by the Author, please choose another program`);
   
@@ -290,12 +295,13 @@ else if(values?.sW){
     force:true
   })
       console.log(`${executionPath} removed....done.`);
-   process.exitCode = 1;  
+   process.exit(1);
+      
   }catch(err){
     if(err){
       console.log(`failed revoking ${executionPath}, manually revoke from your directory tree to save resource if not needed`);
     }
-  process.exitCode = 1
+  process.exit(1);
     }
   }
 }
@@ -306,18 +312,24 @@ else if(values?.sW){
    
   if ((activeFlags.length > 4 ) || positionals.length > 0) {
     returnErr(new Error('subcommand call --no-auth cannot include any other value'));
-    process.exitCode =1;
-  }
-    /*
-    if user choose to install with no authentication but allow the bot or service to run from start
-   */
-       var botDetails = await satisfyWa(byteBinConf,"noAuth");
+    process.exit(1);
+  };
+   
+   var waRunner= await runWab(byteBinConf,{
+     setupType: "noAuth",
+     cmd:{ 
+       prompt: "install",
+       config: byteBinConf
+         }
+   });
+   console.log(waRunner);
  }
 
     
   }
   
 }
+})(); //automatically run function on startup
 
 
 

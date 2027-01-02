@@ -1,19 +1,29 @@
 import fs from 'node:fs';
-import path,{ dirname } from 'node:path';
+import path,{ 
+  dirname
+} from 'node:path';
 import { 
   fileURLToPath, 
 } from 'node:url';
 import os from "node:os";
 var __dirname = dirname(fileURLToPath(import.meta.url));
-import { createRequire } from "node:module";
+import { 
+  createRequire
+       } from "node:module";
 import vm from 'node:vm';
+
 import { 
   spawnSync,
   spawn,
   execFileSync
-} from "child_process"
+} from "child_process";
+
 import crypto from "node:crypto";
-import { system_dir_path,home_dir_path } from "./module.js";
+import { 
+  system_dir_path
+  ,home_dir_path
+  ,process
+} from "./module.js";
 
 
 export async function sleep(milliseconds){
@@ -100,3 +110,19 @@ fs.existsSync(home_dir_path)
   }
   return readFileContent;
 }
+
+
+//processSend short function for child_process.fork
+
+export function procSend(conf={ 
+  ok:null,
+  reason: null
+}){
+  try{
+   return process?.send(conf);
+  }catch(e){
+    return config;
+  }
+};
+
+
