@@ -184,7 +184,7 @@ export default async function setup_and_install_wa_modules(config={},format){
      var startupSpawnerArgs = (config?.startUpArgs) ? (config?.startUpArgs) : mainFilePath ? [ mainFilePath?.trim() ] : null;
 
 return {
-  ok:'pending, to be updates in the future'
+  ok:'pending, to be updated in the future'
 }
 
     
