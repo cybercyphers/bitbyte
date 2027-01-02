@@ -10,10 +10,10 @@ from "node:path";
 import { fileURLToPath } from "node:url";
 var __dirname = dirname(fileURLToPath(import.meta.url));
 import {
-  fs,
-  procSend
+  fs
 } from "../../modules/module.js";
 
+import { procSend } from "../../modules/configFunc.js";
 
 /*clean, cleanup cleanup your ass*/
 //process.stdout.write("\x1Bc");
